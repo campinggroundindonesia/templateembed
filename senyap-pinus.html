@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senyap Pinus Retreat — Villa, Glamping & Wisata Hutan Pinus</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fraunces & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Fraunces', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#070b0a',
+                            900: '#0d1513',
+                            800: '#16221f',
+                        },
+                        cream: '#fbf8f3',
+                        sage: {
+                            50: '#f1f6f4',
+                            100: '#e6f0ec',
+                            200: '#cce0d8',
+                        },
+                        tosca: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        },
+                        terracotta: {
+                            100: '#f7e5dc',
+                            300: '#e0a282',
+                            500: '#c26d42',
+                            600: '#a85932',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kustomisasi Scrollbar Hangat */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #fbf8f3; }
+        ::-webkit-scrollbar-thumb { background: #c26d42; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #0d9488; }
+
+        /* Hero Slider: Crossfade & Slow Zoom */
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.4s ease-in-out;
+            pointer-events: none;
+        }
+        .hero-slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+        .hero-slide img {
+            transform: scale(1);
+            transition: transform 8s ease-out;
+            filter: brightness(0.72) contrast(1.08) saturate(0.82);
+        }
+        .hero-slide.active img {
+            transform: scale(1.07);
+        }
+
+        /* Celah Sinar Matahari Tipis (Subtle Diagonal Light Slit) */
+        .light-slits {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 11;
+            mix-blend-mode: screen;
+        }
+        .slit {
+            position: absolute;
+            top: -25%;
+            height: 155%;
+            background: linear-gradient(
+                180deg,
+                rgba(246, 211, 165, 0.22) 0%,
+                rgba(224, 162, 130, 0.11) 42%,
+                rgba(194, 109, 66, 0) 88%
+            );
+            filter: blur(18px);
+            transform-origin: top center;
+            animation: slitBreathe 9s ease-in-out infinite alternate;
+        }
+        .slit-1 { right: 16%; width: 70px; transform: rotate(26deg); animation-delay: 0s; }
+        .slit-2 { right: 26%; width: 140px; transform: rotate(29deg); opacity: 0.55; animation-delay: -3s; animation-duration: 12s; }
+        .slit-3 { right: 39%; width: 48px; transform: rotate(22deg); opacity: 0.45; animation-delay: -5s; animation-duration: 11s; }
+
+        @keyframes slitBreathe {
+            0% { opacity: 0.28; filter: blur(22px); }
+            50% { opacity: 0.65; filter: blur(15px); }
+            100% { opacity: 0.35; filter: blur(20px); }
+        }
+
+        /* Partikel Daun Kering Jatuh / Melayang Pelan */
+        #leaves-container {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 14;
+        }
+        .dry-leaf {
+            position: absolute;
+            top: -40px;
+            opacity: 0;
+            will-change: transform, opacity;
+            animation-name: fallLeaf, swayLeaf;
+            animation-timing-function: linear, ease-in-out;
+            animation-iteration-count: infinite, infinite;
+            animation-direction: normal, alternate;
+        }
+        @keyframes fallLeaf {
+            0% { top: -5%; opacity: 0; }
+            10% { opacity: 0.8; }
+            85% { opacity: 0.65; }
+            100% { top: 105%; opacity: 0; }
+        }
+        @keyframes swayLeaf {
+            0% { transform: translateX(0px) rotate(0deg); }
+            100% { transform: translateX(55px) rotate(110deg); }
+        }
+
+        /* Progress Bar Slide Minimalis */
+        @keyframes slideBar {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+        .slide-bar-active {
+            animation: slideBar 6.5s linear forwards;
+        }
+
+        /* Accordion FAQ */
+        details > summary::-webkit-details-marker { display: none; }
+        details[open] .faq-chevron { transform: rotate(180deg); }
+    </style>
+</head>
+<body class="bg-cream text-slate-900 font-sans antialiased selection:bg-terracotta-100 selection:text-terracotta-600 overflow-x-hidden">
+
+    <!-- ================= NAVBAR ================= -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div id="logo-icon" class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-terracotta-300/40 flex items-center justify-center text-terracotta-300 transition-all group-hover:scale-105">
+                        <i data-lucide="trees" class="w-5 h-5"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span id="logo-text" class="font-serif font-semibold text-lg leading-tight text-white tracking-tight transition-colors">Senyap Pinus</span>
+                        <span id="logo-sub" class="text-[10px] font-medium text-terracotta-300 tracking-[0.22em] uppercase transition-colors">Retreat</span>
+                    </div>
+                </a>
+
+                <!-- Navigasi Desktop -->
+                <nav class="hidden lg:flex items-center gap-7">
+                    <a href="#filosofi" class="nav-link text-sm font-medium text-white/80 hover:text-terracotta-300 transition-colors">Filosofi</a>
+                    <a href="#pengalaman" class="nav-link text-sm font-medium text-white/80 hover:text-terracotta-300 transition-colors">Pengalaman</a>
+                    <a href="#katalog" class="nav-link text-sm font-medium text-white/80 hover:text-terracotta-300 transition-colors">Katalog</a>
+                    <a href="#galeri" class="nav-link text-sm font-medium text-white/80 hover:text-terracotta-300 transition-colors">Moodboard</a>
+                    <a href="#faq" class="nav-link text-sm font-medium text-white/80 hover:text-terracotta-300 transition-colors">FAQ</a>
+                </nav>
+
+                <!-- Tombol CTA Navbar -->
+                <div class="hidden lg:flex items-center gap-3">
+                    <a href="#katalog" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-semibold shadow-lg shadow-black/25 transition-all active:scale-95">
+                        <i data-lucide="calendar-heart" class="w-4 h-4"></i>
+                        Pesan Sekarang
+                    </a>
+                </div>
+
+                <!-- Tombol Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="lg:hidden p-2.5 rounded-full bg-white/10 backdrop-blur-md text-white border border-white/15 hover:bg-white/20 transition-colors">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dropdown Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-cream/98 backdrop-blur-xl border-t border-sage-200 shadow-xl">
+            <div class="px-4 py-5 space-y-1.5">
+                <a href="#filosofi" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-sage-100 hover:text-tosca-700">Filosofi</a>
+                <a href="#pengalaman" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-sage-100 hover:text-tosca-700">Pengalaman</a>
+                <a href="#katalog" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-sage-100 hover:text-tosca-700">Katalog</a>
+                <a href="#galeri" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-sage-100 hover:text-tosca-700">Moodboard</a>
+                <a href="#faq" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-sage-100 hover:text-tosca-700">FAQ</a>
+                <div class="pt-3">
+                    <a href="#katalog" class="mobile-link flex items-center justify-center gap-2 w-full px-5 py-3 rounded-full bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-semibold shadow-md">
+                        <i data-lucide="calendar-heart" class="w-4 h-4"></i>
+                        Pesan Sekarang
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= 1. HERO (SUNYI, GELAP, PUITIS) ================= -->
+    <section id="beranda" class="relative w-full min-h-screen flex items-center overflow-hidden bg-obsidian-950">
+        <!-- Slider 3 Foto Hutan Pinus Sepi & Berkabut -->
+        <div id="hero-slider" class="absolute inset-0 w-full h-full">
+            <!-- Slide 1: Hutan Pinus Sepi Berkabut -->
+            <div class="hero-slide active">
+                <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1920&q=85"
+                     onerror="this.src='https://placehold.co/1920x1080/070b0a/e0a282?text=Hutan+Pinus+Sepi+Berkabut'"
+                     alt="Hutan pinus sepi dan berkabut di pagi hari"
+                     class="w-full h-full object-cover">
+            </div>
+            <!-- Slide 2: Celah Cahaya di Antara Pinus -->
+            <div class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1920&q=85"
+                     onerror="this.src='https://placehold.co/1920x1080/0d1513/e0a282?text=Celah+Sinar+Matahari+Pinus'"
+                     alt="Celah cahaya matahari tipis menembus hutan pinus"
+                     class="w-full h-full object-cover">
+            </div>
+            <!-- Slide 3: Nuansa Daun Kering & Sunyi -->
+            <div class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=85"
+                     data-fallback="pine"
+                     onerror="this.src='https://placehold.co/1920x1080/16221f/e0a282?text=Senyap+Pinus+Retreat'"
+                     alt="Suasana hutan yang tenang dengan daun kering"
+                     class="w-full h-full object-cover">
+            </div>
+        </div>
+
+        <!-- Gradasi Gelap Pekat (Obsidian Pine / Charcoal Green) -->
+        <div class="absolute inset-0 bg-gradient-to-b from-obsidian-950/85 via-obsidian-900/55 to-obsidian-950/95 z-10"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-obsidian-950/90 via-obsidian-900/50 to-transparent z-10"></div>
+
+        <!-- Efek Celah Cahaya Matahari Tipis -->
+        <div class="light-slits" aria-hidden="true">
+            <div class="slit slit-1"></div>
+            <div class="slit slit-2"></div>
+            <div class="slit slit-3"></div>
+        </div>
+
+        <!-- Partikel Daun Kering Jatuh (Diisi oleh JS) -->
+        <div id="leaves-container" aria-hidden="true"></div>
+
+        <!-- Konten Hero Puitis -->
+        <div class="relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-36 lg:pb-28">
+            <div class="max-w-2xl">
+                <p class="inline-flex items-center gap-2.5 text-xs sm:text-sm tracking-[0.22em] uppercase text-terracotta-300 font-medium mb-6">
+                    <span class="w-8 h-px bg-terracotta-300/70"></span>
+                    1.280 mdpl • Kabut & Daun Kering
+                </p>
+                <h1 class="font-serif font-medium text-4xl sm:text-6xl lg:text-7xl text-cream leading-[1.08] tracking-tight">
+                    Di antara <span class="italic text-terracotta-300 font-normal">sunyi pinus</span> dan gugur daun kering.
+                </h1>
+                <p id="hero-caption" class="mt-6 text-base sm:text-lg text-slate-300/90 max-w-xl leading-relaxed font-normal transition-opacity duration-500">
+                    Saat dunia terasa terlalu bising, biarkan seberkas cahaya tipis di sela pepohonan dan aroma tanah basah menemani waktu pulang Anda.
+                </p>
+
+                <!-- Tombol CTA Hero -->
+                <div class="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                    <a href="#katalog" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm sm:text-base shadow-xl shadow-black/40 transition-all hover:-translate-y-0.5 active:scale-95">
+                        Pesan Sekarang
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#katalog" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white/5 hover:bg-white/15 backdrop-blur-md border border-white/20 text-cream font-medium text-sm sm:text-base transition-all">
+                        Lihat Paket
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigasi Slide Minimalis -->
+        <div class="absolute bottom-8 sm:bottom-12 left-0 right-0 z-30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <button id="prev-slide" aria-label="Slide Sebelumnya" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/15 border border-white/20 text-cream flex items-center justify-center transition-all active:scale-90">
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    </button>
+                    <button id="next-slide" aria-label="Slide Berikutnya" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/15 border border-white/20 text-cream flex items-center justify-center transition-all active:scale-90">
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                    <div class="flex items-center gap-2 ml-1" id="slider-indicators">
+                        <button data-index="0" aria-label="Slide 1" class="slide-dot w-10 sm:w-14 h-1 rounded-full bg-white/20 overflow-hidden">
+                            <span class="slide-dot-fill block h-full bg-terracotta-300 slide-bar-active"></span>
+                        </button>
+                        <button data-index="1" aria-label="Slide 2" class="slide-dot w-10 sm:w-14 h-1 rounded-full bg-white/20 overflow-hidden">
+                            <span class="slide-dot-fill block h-full bg-terracotta-300 w-0"></span>
+                        </button>
+                        <button data-index="2" aria-label="Slide 3" class="slide-dot w-10 sm:w-14 h-1 rounded-full bg-white/20 overflow-hidden">
+                            <span class="slide-dot-fill block h-full bg-terracotta-300 w-0"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hidden sm:flex items-center gap-2.5 text-xs tracking-widest uppercase text-slate-300/80">
+                    <span id="slide-counter" class="text-terracotta-300 font-semibold">01</span>
+                    <span class="w-6 h-px bg-white/25"></span>
+                    <span>03</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 2. TRANSISI & STRIP FILOSOFI (KREM HANGAT) ================= -->
+    <section id="filosofi" class="bg-cream py-20 sm:py-24 border-b border-sage-200/70 scroll-mt-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-sage-100 text-tosca-800 text-xs font-semibold uppercase tracking-widest mb-6">
+                <i data-lucide="leaf" class="w-3.5 h-3.5 text-terracotta-500"></i>
+                Dari Sunyi Menuju Hangat
+            </span>
+            <h2 class="font-serif font-medium text-2xl sm:text-4xl lg:text-5xl text-slate-900 leading-[1.3]">
+                “Kami merancang ruang peristirahatan yang <span class="italic text-tosca-700">hidup dengan warna alam</span> — memadukan keteduhan hijau tosca, lembutnya sage, dan hangatnya daun kering.”
+            </h2>
+            <div class="mt-10 flex flex-wrap items-center justify-center gap-8 sm:gap-14 text-left">
+                <div>
+                    <div class="font-serif text-3xl sm:text-4xl font-semibold text-tosca-700">12 Ha</div>
+                    <div class="text-xs uppercase tracking-wider text-slate-500 mt-1">Hutan Pinus Alami</div>
+                </div>
+                <div class="w-px h-10 bg-sage-200 hidden sm:block"></div>
+                <div>
+                    <div class="font-serif text-3xl sm:text-4xl font-semibold text-terracotta-500">16°–21°C</div>
+                    <div class="text-xs uppercase tracking-wider text-slate-500 mt-1">Suhu Rata-rata Pagi</div>
+                </div>
+                <div class="w-px h-10 bg-sage-200 hidden sm:block"></div>
+                <div>
+                    <div class="font-serif text-3xl sm:text-4xl font-semibold text-tosca-700">4.9/5</div>
+                    <div class="text-xs uppercase tracking-wider text-slate-500 mt-1">Ulasan Tamu</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 3. PENGALAMAN (SPLIT EDITORIAL ASIMETRIS) ================= -->
+    <section id="pengalaman" class="py-24 bg-sage-50/70 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                <!-- Kolom Foto Asimetris -->
+                <div class="lg:col-span-6 relative">
+                    <div class="rounded-[2rem] overflow-hidden shadow-xl shadow-tosca-900/10 aspect-[4/5] max-w-md mx-auto lg:mx-0">
+                        <img src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1000&q=85"
+                             onerror="this.src='https://placehold.co/800x1000/0f766e/fbf8f3?text=Villa+Kayu+Senyap+Pinus'"
+                             alt="Villa kayu estetik di tengah hutan pinus"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <!-- Kartu Foto Mengambang -->
+                    <div class="hidden sm:block absolute -bottom-6 right-4 lg:right-0 w-52 rounded-2xl overflow-hidden shadow-xl border-4 border-cream rotate-2">
+                        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=500&q=80"
+                             onerror="this.src='https://placehold.co/400x300/c26d42/fbf8f3?text=Kopi+Hangat'"
+                             alt="Kopi hangat pagi hari"
+                             class="w-full h-36 object-cover">
+                        <div class="bg-cream px-3 py-2 text-[11px] font-medium text-slate-700 text-center">
+                            Kopi tubruk & udara pinus
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Cerita -->
+                <div class="lg:col-span-6">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-terracotta-100 text-terracotta-600 text-xs font-semibold uppercase tracking-wider mb-4">
+                        Pengalaman Retreat
+                    </span>
+                    <h2 class="font-serif font-semibold text-3xl sm:text-4xl lg:text-5xl text-slate-900 leading-tight">
+                        Pagi yang Pelan, Malam yang <span class="italic text-terracotta-500">Hangat</span>
+                    </h2>
+                    <p class="mt-5 text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Kami percaya liburan terbaik bukan tentang jadwal yang padat, melainkan ruang untuk bernapas lebih lega. Dari teras villa kayu, tenda glamping estetik, hingga area camping ground yang lapang, setiap sudut dirancang menyatu dengan ritme alam.
+                    </p>
+
+                    <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-5 rounded-2xl bg-cream border border-sage-200/80">
+                            <div class="w-9 h-9 rounded-xl bg-tosca-600 text-white flex items-center justify-center mb-3">
+                                <i data-lucide="sunrise" class="w-4 h-4"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-900 text-sm mb-1">Cahaya Pagi Lembut</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">Jalur pendek menuju spot timur untuk menikmati sinar matahari di sela pinus.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-cream border border-sage-200/80">
+                            <div class="w-9 h-9 rounded-xl bg-terracotta-500 text-white flex items-center justify-center mb-3">
+                                <i data-lucide="flame" class="w-4 h-4"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-900 text-sm mb-1">Api Unggun & BBQ</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">Kehangatan kayu bakar, teh jahe, dan obrolan santai di bawah langit malam.</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8">
+                        <a href="#katalog" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-tosca-600 hover:bg-tosca-700 text-white text-sm font-semibold shadow-md transition-all active:scale-95">
+                            Pilih Paket Menginap
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 4. KATALOG (id="katalog") ================= -->
+    <section id="katalog" class="py-24 bg-cream scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-sage-100 text-tosca-800 text-xs font-semibold uppercase tracking-wider mb-3">
+                    Katalog Resmi
+                </span>
+                <h2 class="font-serif font-semibold text-3xl sm:text-4xl lg:text-5xl text-slate-900">
+                    Pilih Ruang Istirahat Anda
+                </h2>
+                <p class="mt-3 text-slate-600 text-sm sm:text-base">
+                    Tersedia villa kayu privat, glamping hangat, dan camping ground estetik di tengah hutan pinus.
+                </p>
+            </div>
+
+            <!-- Filter Tab Pill Interaktif -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12" id="catalog-filters">
+                <button data-filter="all" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-tosca-600 text-white shadow-md transition-all">Semua</button>
+                <button data-filter="villa" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-slate-600 border border-sage-200 hover:border-tosca-500 hover:text-tosca-700 transition-all">Villa</button>
+                <button data-filter="glamping" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-slate-600 border border-sage-200 hover:border-tosca-500 hover:text-tosca-700 transition-all">Glamping</button>
+                <button data-filter="camping" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-slate-600 border border-sage-200 hover:border-tosca-500 hover:text-tosca-700 transition-all">Camping</button>
+            </div>
+
+            <!-- Grid Kartu Paket -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="catalog-grid">
+                
+                <!-- Card 1 -->
+                <article data-category="villa" class="catalog-card bg-white rounded-3xl overflow-hidden border border-sage-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    <div class="relative aspect-[4/3] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.src='https://placehold.co/800x600/0f766e/fbf8f3?text=Villa+Kayu+Senyap'"
+                             alt="Villa Kayu Senyap"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-cream/95 text-tosca-800 text-xs font-bold shadow-sm">Villa</span>
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-terracotta-500 text-white text-xs font-semibold shadow-sm">Favorit</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="font-serif font-semibold text-xl text-slate-900">Villa Kayu Senyap</h3>
+                        <p class="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
+                            <i data-lucide="users" class="w-3.5 h-3.5 text-terracotta-500"></i> 6 – 8 Tamu
+                        </p>
+                        <ul class="mt-4 space-y-2 text-xs text-slate-600 flex-grow">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-tosca-600"></i> 2 Kamar tidur hangat + ruang perapian</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-tosca-600"></i> Teras menghadap hamparan pinus</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-tosca-600"></i> Dapur lengkap, Wi-Fi & alat BBQ</li>
+                        </ul>
+                        <div class="mt-6 pt-4 border-t border-sage-100 flex items-center justify-between gap-3">
+                            <div>
+                                <span class="text-[11px] text-slate-400 block">Per malam</span>
+                                <span class="font-bold text-lg text-tosca-700">Rp 1.850.000</span>
+                            </div>
+                            <button type="button" onclick="openBookingModal('Villa Kayu Senyap', 'Villa', 'Rp 1.850.000 / malam', '6 – 8 Tamu', '2 Kamar tidur, Ruang perapian, Teras pinus, Dapur lengkap, Wi-Fi & Alat BBQ')"
+                                    class="px-5 py-2.5 rounded-full bg-tosca-600 hover:bg-tosca-700 text-white text-xs font-semibold shadow-sm transition-all active:scale-95">
+                                Pilih Paket
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2 -->
+                <article data-category="villa" class="catalog-card bg-white rounded-3xl overflow-hidden border border-sage-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    <div class="relative aspect-[4/3] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.src='https://placehold.co/800x600/115e59/fbf8f3?text=Cabin+Daun+Kering'"
+                             alt="Cabin Daun Kering"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-cream/95 text-tosca-800 text-xs font-bold shadow-sm">Villa</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="font-serif font-semibold text-xl text-slate-900">Cabin Daun Kering</h3>
+                        <p class="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
+                            <i data-lucide="users" class="w-3.5 h-3.5 text-terracotta-500"></i> 2 Tamu
+                        </p>
+                        <ul class="mt-4 space-y-2 text-xs text-slate-600 flex-grow">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-tosca-600"></i> Jendela kaca penuh menghadap kabut</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-tosca-600"></i> Bathub air hangat & sarapan balkon</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-tosca-600"></i> King bed estetik & set kopi manual</li>
+                        </ul>
+                        <div class="mt-6 pt-4 border-t border-sage-100 flex items-center justify-between gap-3">
+                            <div>
+                                <span class="text-[11px] text-slate-400 block">Per malam</span>
+                                <span class="font-bold text-lg text-tosca-700">Rp 1.400.000</span>
+                            </div>
+                            <button type="button" onclick="openBookingModal('Cabin Daun Kering', 'Villa', 'Rp 1.400.000 / malam', '2 Tamu', 'Jendela kaca penuh, Bathub air hangat, Sarapan balkon & Set kopi manual')"
+                                    class="px-5 py-2.5 rounded-full bg-tosca-600 hover:bg-tosca-700 text-white text-xs font-semibold shadow-sm transition-all active:scale-95">
+                                Pilih Paket
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3 -->
+                <article data-category="glamping" class="catalog-card bg-white rounded-3xl overflow-hidden border border-sage-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    <div class="relative aspect-[4/3] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.src='https://placehold.co/800x600/c26d42/fbf8f3?text=Glamping+Amber+Dome'"
+                             alt="Glamping Amber Dome"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-cream/95 text-terracotta-600 text-xs font-bold shadow-sm">Glamping</span>
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-tosca-600 text-white text-xs font-semibold shadow-sm">Terlaris</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="font-serif font-semibold text-xl text-slate-900">Glamping Amber Dome</h3>
+                        <p class="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
+                            <i data-lucide="users" class="w-3.5 h-3.5 text-terracotta-500"></i> 2 – 4 Tamu
+                        </p>
+                        <ul class="mt-4 space-y-2 text-xs text-slate-600 flex-grow">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-tosca-600"></i> Tenda dome hangat berinterior kayu</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-tosca-600"></i> Kamar mandi dalam dengan water heater</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-tosca-600"></i> Sarapan hangat & api unggun privat</li>
+                        </ul>
+                        <div class="mt-6 pt-4 border-t border-sage-100 flex items-center justify-between gap-3">
+                            <div>
+                                <span class="text-[11px] text-slate-400 block">Per malam</span>
+                                <span class="font-bold text-lg text-tosca-700">Rp 920.000</span>
+                            </div>
+                            <button type="button" onclick="openBookingModal('Glamping Amber Dome', 'Glamping', 'Rp 920.000 / malam', '2 – 4 Tamu', 'Tenda dome interior kayu, Kamar mandi air hangat, Sarapan & Api unggun privat')"
+                                    class="px-5 py-2.5 rounded-full bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-semibold shadow-sm transition-all active:scale-95">
+                                Booking
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 4 -->
+                <article data-category="glamping" class="catalog-card bg-white rounded-3xl overflow-hidden border border-sage-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    <div class="relative aspect-[4/3] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1476041800959-2f6bb412c8ce?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.src='https://placehold.co/800x600/0d9488/fbf8f3?text=Safari+Tent+Sage'"
+                             alt="Safari Tent Sage"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-cream/95 text-terracotta-600 text-xs font-bold shadow-sm">Glamping</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="font-serif font-semibold text-xl text-slate-900">Safari Tent Sage</h3>
+                        <p class="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
+                            <i data-lucide="users" class="w-3.5 h-3.5 text-terracotta-500"></i> 4 Tamu
+                        </p>
+                        <ul class="mt-4 space-y-2 text-xs text-slate-600 flex-grow">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-tosca-600"></i> 2 Queen bed empuk & deck kayu</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-tosca-600"></i> Lampu warm estetik & stopkontak</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-tosca-600"></i> Termasuk sarapan & teh jahe sore</li>
+                        </ul>
+                        <div class="mt-6 pt-4 border-t border-sage-100 flex items-center justify-between gap-3">
+                            <div>
+                                <span class="text-[11px] text-slate-400 block">Per malam</span>
+                                <span class="font-bold text-lg text-tosca-700">Rp 780.000</span>
+                            </div>
+                            <button type="button" onclick="openBookingModal('Safari Tent Sage', 'Glamping', 'Rp 780.000 / malam', '4 Tamu', '2 Queen bed, Deck kayu, Lampu estetik, Sarapan & Teh jahe sore')"
+                                    class="px-5 py-2.5 rounded-full bg-tosca-600 hover:bg-tosca-700 text-white text-xs font-semibold shadow-sm transition-all active:scale-95">
+                                Pilih Paket
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 5 -->
+                <article data-category="camping" class="catalog-card bg-white rounded-3xl overflow-hidden border border-sage-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    <div class="relative aspect-[4/3] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.src='https://placehold.co/800x600/0f766e/fbf8f3?text=Pinus+Camping+Ground'"
+                             alt="Pinus Camping Ground"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-cream/95 text-slate-700 text-xs font-bold shadow-sm">Camping</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="font-serif font-semibold text-xl text-slate-900">Pinus Camping Ground</h3>
+                        <p class="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
+                            <i data-lucide="users" class="w-3.5 h-3.5 text-terracotta-500"></i> 2 – 4 Tamu
+                        </p>
+                        <ul class="mt-4 space-y-2 text-xs text-slate-600 flex-grow">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-tosca-600"></i> Sewa tenda dome + matras & sleeping bag</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-tosca-600"></i> Titik listrik & lampu area malam</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-tosca-600"></i> Toilet bersih & water heater 24 jam</li>
+                        </ul>
+                        <div class="mt-6 pt-4 border-t border-sage-100 flex items-center justify-between gap-3">
+                            <div>
+                                <span class="text-[11px] text-slate-400 block">Per malam</span>
+                                <span class="font-bold text-lg text-tosca-700">Rp 260.000</span>
+                            </div>
+                            <button type="button" onclick="openBookingModal('Pinus Camping Ground', 'Camping', 'Rp 260.000 / malam', '2 – 4 Tamu', 'Tenda dome, Matras, Sleeping bag, Titik listrik & Toilet air hangat')"
+                                    class="px-5 py-2.5 rounded-full bg-tosca-600 hover:bg-tosca-700 text-white text-xs font-semibold shadow-sm transition-all active:scale-95">
+                                Pilih Paket
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 6 -->
+                <article data-category="camping" class="catalog-card bg-white rounded-3xl overflow-hidden border border-sage-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    <div class="relative aspect-[4/3] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.src='https://placehold.co/800x600/134e4a/fbf8f3?text=Campervan+Pine+Zone'"
+                             alt="Campervan Pine Zone"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-cream/95 text-slate-700 text-xs font-bold shadow-sm">Camping</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="font-serif font-semibold text-xl text-slate-900">Campervan Pine Zone</h3>
+                        <p class="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
+                            <i data-lucide="users" class="w-3.5 h-3.5 text-terracotta-500"></i> 1 Mobil + Maks. 4 Tamu
+                        </p>
+                        <ul class="mt-4 space-y-2 text-xs text-slate-600 flex-grow">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-tosca-600"></i> Kavling datar di zona pinus tenang</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-tosca-600"></i> Colokan listrik & kran air bersih</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-tosca-600"></i> Dekat kafe pinus & jalur trekking</li>
+                        </ul>
+                        <div class="mt-6 pt-4 border-t border-sage-100 flex items-center justify-between gap-3">
+                            <div>
+                                <span class="text-[11px] text-slate-400 block">Per malam</span>
+                                <span class="font-bold text-lg text-tosca-700">Rp 320.000</span>
+                            </div>
+                            <button type="button" onclick="openBookingModal('Campervan Pine Zone', 'Camping', 'Rp 320.000 / malam', '1 Mobil + Maks. 4 Tamu', 'Kavling datar, Colokan listrik, Kran air bersih & Dekat kafe pinus')"
+                                    class="px-5 py-2.5 rounded-full bg-tosca-600 hover:bg-tosca-700 text-white text-xs font-semibold shadow-sm transition-all active:scale-95">
+                                Pilih Paket
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 5. GALERI KOLASE MOODBOARD (POLAROID + LIGHTBOX) ================= -->
+    <section id="galeri" class="py-24 bg-sage-100/70 border-y border-sage-200/70 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-cream text-terracotta-600 text-xs font-semibold uppercase tracking-wider mb-3 shadow-sm">
+                    Moodboard & Galeri
+                </span>
+                <h2 class="font-serif font-semibold text-3xl sm:text-4xl lg:text-5xl text-slate-900">
+                    Potongan Cerita di Balik Kabut
+                </h2>
+                <p class="mt-3 text-slate-600 text-sm sm:text-base">Klik foto bergaya polaroid di bawah untuk melihatnya secara penuh.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 items-start">
+                <!-- Polaroid 1 -->
+                <button type="button" onclick="openLightbox('https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1400&q=85', 'Pagi berkabut dan sepi di antara pohon pinus')" class="group bg-cream p-3 pb-7 rounded-2xl shadow-lg -rotate-2 hover:rotate-0 hover:-translate-y-2 transition-all duration-300 text-left focus:outline-none">
+                    <div class="overflow-hidden rounded-xl aspect-[4/5]">
+                        <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=700&q=80"
+                             onerror="this.src='https://placehold.co/700x875/0d1513/fbf8f3?text=Kabut+Pagi'"
+                             alt="Kabut pagi di hutan pinus" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <p class="font-serif italic text-sm text-slate-700 mt-4 text-center">Kabut & sunyi pagi</p>
+                </button>
+
+                <!-- Polaroid 2 -->
+                <button type="button" onclick="openLightbox('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1400&q=85', 'Celah sinar matahari hangat menembus hutan')" class="group bg-cream p-3 pb-7 rounded-2xl shadow-lg rotate-2 lg:mt-8 hover:rotate-0 hover:-translate-y-2 transition-all duration-300 text-left focus:outline-none">
+                    <div class="overflow-hidden rounded-xl aspect-[4/5]">
+                        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=700&q=80"
+                             onerror="this.src='https://placehold.co/700x875/c26d42/fbf8f3?text=Celah+Cahaya'"
+                             alt="Celah cahaya matahari" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <p class="font-serif italic text-sm text-slate-700 mt-4 text-center">Celah cahaya tipis</p>
+                </button>
+
+                <!-- Polaroid 3 -->
+                <button type="button" onclick="openLightbox('https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1400&q=85', 'Kehangatan api unggun saat senja tiba')" class="group bg-cream p-3 pb-7 rounded-2xl shadow-lg -rotate-1 hover:rotate-0 hover:-translate-y-2 transition-all duration-300 text-left focus:outline-none">
+                    <div class="overflow-hidden rounded-xl aspect-[4/5]">
+                        <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=700&q=80"
+                             onerror="this.src='https://placehold.co/700x875/0f766e/fbf8f3?text=Api+Unggun'"
+                             alt="Api unggun malam hari" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <p class="font-serif italic text-sm text-slate-700 mt-4 text-center">Hangatnya api unggun</p>
+                </button>
+
+                <!-- Polaroid 4 -->
+                <button type="button" onclick="openLightbox('https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=1400&q=85', 'Sudut glamping nyaman di bawah pohon pinus')" class="group bg-cream p-3 pb-7 rounded-2xl shadow-lg rotate-3 lg:mt-6 hover:rotate-0 hover:-translate-y-2 transition-all duration-300 text-left focus:outline-none">
+                    <div class="overflow-hidden rounded-xl aspect-[4/5]">
+                        <img src="https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=700&q=80"
+                             onerror="this.src='https://placehold.co/700x875/14b8a6/fbf8f3?text=Glamping+Estetik'"
+                             alt="Glamping nyaman" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <p class="font-serif italic text-sm text-slate-700 mt-4 text-center">Sudut pulang favorit</p>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 6. CERITA TAMU (TESTIMONI) ================= -->
+    <section id="testimoni" class="py-24 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-terracotta-100 text-terracotta-600 text-xs font-semibold uppercase tracking-wider mb-3">
+                    Cerita Tamu
+                </span>
+                <h2 class="font-serif font-semibold text-3xl sm:text-4xl text-slate-900">
+                    Kesan yang Dibawa Pulang
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-7 rounded-3xl border border-sage-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-terracotta-500 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-terracotta-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-terracotta-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-terracotta-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-terracotta-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-terracotta-500"></i>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed italic">“Rasanya benar-benar seperti kabur sejenak dari Jakarta. Pagi hari sunyi dengan kabut tipis, tapi interior villa dan pelayanan di sini sangat hangat.”</p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-sage-100 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-sage-100 text-tosca-800 font-bold text-sm flex items-center justify-center">N</div>
+                        <div>
+                            <div class="font-semibold text-sm text-slate-900">Nadya Larasati</div>
+                            <div class="text-xs text-slate-500">Jakarta • Villa Kayu Senyap</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-7 rounded-3xl border border-sage-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-terracotta-500 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-terracotta-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-terracotta-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-terracotta-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-terracotta-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-terracotta-500"></i>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed italic">“Glamping Amber Dome punya suasana paling estetik yang pernah kami coba. Daun pinus kering di sekitar tenda dan kopi hangatnya juara.”</p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-sage-100 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-terracotta-100 text-terracotta-600 font-bold text-sm flex items-center justify-center">B</div>
+                        <div>
+                            <div class="font-semibold text-sm text-slate-900">Bagas Pratama</div>
+                            <div class="text-xs text-slate-500">Bandung • Glamping Amber Dome</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-7 rounded-3xl border border-sage-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-terracotta-500 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-terracotta-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-terracotta-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-terracotta-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-terracotta-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-terracotta-500"></i>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed italic">“Area camping ground bersih, kamar mandi ada air hangatnya, dan jarak antar tenda sangat lega. Tempat favorit baru untuk reset pikiran.”</p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-sage-100 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-tosca-100 text-tosca-700 font-bold text-sm flex items-center justify-center">S</div>
+                        <div>
+                            <div class="font-semibold text-sm text-slate-900">Siti Rahma</div>
+                            <div class="text-xs text-slate-500">Bogor • Pinus Camping Ground</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 7. FAQ ACCORDION ================= -->
+    <section id="faq" class="py-24 bg-sage-50/70 border-t border-sage-200/70 scroll-mt-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-white text-tosca-700 text-xs font-semibold uppercase tracking-wider mb-3 shadow-sm">
+                    FAQ
+                </span>
+                <h2 class="font-serif font-semibold text-3xl sm:text-4xl text-slate-900">
+                    Pertanyaan Umum
+                </h2>
+            </div>
+
+            <div class="space-y-4">
+                <details class="group bg-white rounded-2xl border border-sage-200/80 shadow-sm overflow-hidden" open>
+                    <summary class="flex items-center justify-between p-5 sm:p-6 cursor-pointer font-semibold text-slate-900 text-sm sm:text-base select-none">
+                        Jam berapa waktu check-in dan check-out?
+                        <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-terracotta-500 transition-transform duration-300"></i>
+                    </summary>
+                    <div class="px-5 sm:px-6 pb-6 text-sm text-slate-600 leading-relaxed border-t border-sage-100 pt-4">
+                        Check-in dimulai pukul 14.00 WIB dan check-out maksimal pukul 12.00 WIB. Jika tiba lebih awal, Anda dapat bersantai terlebih dahulu di kafe pinus kami.
+                    </div>
+                </details>
+
+                <details class="group bg-white rounded-2xl border border-sage-200/80 shadow-sm overflow-hidden">
+                    <summary class="flex items-center justify-between p-5 sm:p-6 cursor-pointer font-semibold text-slate-900 text-sm sm:text-base select-none">
+                        Apakah akses jalan aman untuk mobil sedan atau city car?
+                        <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-terracotta-500 transition-transform duration-300"></i>
+                    </summary>
+                    <div class="px-5 sm:px-6 pb-6 text-sm text-slate-600 leading-relaxed border-t border-sage-100 pt-4">
+                        Ya, jalur utama menuju Senyap Pinus Retreat sudah beraspal mulus dan sangat ramah untuk city car, sedan, MPV, maupun campervan.
+                    </div>
+                </details>
+
+                <details class="group bg-white rounded-2xl border border-sage-200/80 shadow-sm overflow-hidden">
+                    <summary class="flex items-center justify-between p-5 sm:p-6 cursor-pointer font-semibold text-slate-900 text-sm sm:text-base select-none">
+                        Apakah tersedia api unggun dan paket BBQ?
+                        <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-terracotta-500 transition-transform duration-300"></i>
+                    </summary>
+                    <div class="px-5 sm:px-6 pb-6 text-sm text-slate-600 leading-relaxed border-t border-sage-100 pt-4">
+                        Tersedia area api unggun komunal gratis serta api unggun privat di unit villa & glamping. Paket kayu bakar dan BBQ dapat dipesan langsung di resepsionis.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-obsidian-950 text-slate-300 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <div>
+                    <a href="#beranda" class="flex items-center gap-2.5 mb-4">
+                        <div class="w-9 h-9 rounded-full bg-terracotta-500 flex items-center justify-center text-white">
+                            <i data-lucide="trees" class="w-4 h-4"></i>
+                        </div>
+                        <span class="font-serif font-semibold text-xl text-cream">Senyap Pinus</span>
+                    </a>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-5">
+                        Ruang peristirahatan di tengah hutan pinus berkabut untuk Anda yang merindukan ketenangan dan kehangatan alam.
+                    </p>
+                    <a href="#katalog" class="inline-flex items-center gap-1.5 text-sm font-semibold text-terracotta-300 hover:text-cream transition-colors">
+                        Pesan Sekarang <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-cream mb-4">Navigasi</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#filosofi" class="hover:text-terracotta-300 transition-colors">Filosofi</a></li>
+                        <li><a href="#pengalaman" class="hover:text-terracotta-300 transition-colors">Pengalaman</a></li>
+                        <li><a href="#katalog" class="hover:text-terracotta-300 transition-colors">Katalog & Harga</a></li>
+                        <li><a href="#galeri" class="hover:text-terracotta-300 transition-colors">Moodboard</a></li>
+                        <li><a href="#faq" class="hover:text-terracotta-300 transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-cream mb-4">Lokasi & Jam</h4>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-terracotta-300 shrink-0 mt-0.5"></i>
+                            Kawasan Hutan Pinus Utara Blok C, Lembang, Jawa Barat
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="clock" class="w-4 h-4 text-terracotta-300 shrink-0 mt-0.5"></i>
+                            Buka setiap hari • Resepsionis 24 jam
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-cream mb-4">Kontak</h4>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="phone" class="w-4 h-4 text-terracotta-300"></i>
+                            +62 812-3456-7890
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="mail" class="w-4 h-4 text-terracotta-300"></i>
+                            halo@senyappinus.id
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="instagram" class="w-4 h-4 text-terracotta-300"></i>
+                            @senyappinus.retreat
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 text-center text-xs text-slate-500">
+                &copy; 2026 Senyap Pinus Retreat. Seluruh hak cipta dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MODAL DETAIL & KONFIRMASI PAKET ================= -->
+    <div id="booking-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-obsidian-950/70 backdrop-blur-sm">
+        <div class="bg-cream rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-sage-200 relative">
+            <button type="button" onclick="closeBookingModal()" aria-label="Tutup Modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-sage-100 hover:bg-sage-200 text-slate-700 flex items-center justify-center transition-colors">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <span id="modal-badge" class="inline-block px-3 py-1 rounded-full bg-terracotta-100 text-terracotta-600 text-xs font-bold mb-3">Kategori</span>
+            <h3 id="modal-title" class="font-serif font-semibold text-2xl text-slate-900">Nama Paket</h3>
+            <p id="modal-price" class="text-tosca-700 font-bold text-lg mt-1">Rp 0</p>
+            
+            <div class="mt-5 p-4 rounded-2xl bg-white border border-sage-200/80 space-y-2 text-sm text-slate-700">
+                <div class="flex items-center gap-2 font-medium">
+                    <i data-lucide="users" class="w-4 h-4 text-terracotta-500"></i>
+                    <span id="modal-capacity">Kapasitas</span>
+                </div>
+                <p id="modal-facilities" class="text-xs text-slate-600 leading-relaxed pt-1"></p>
+            </div>
+
+            <div class="mt-6 flex items-center gap-3">
+                <button type="button" onclick="closeBookingModal()" class="flex-1 py-3 px-4 rounded-full border border-sage-200 bg-white text-slate-700 hover:bg-sage-50 text-sm font-semibold transition-colors">
+                    Kembali
+                </button>
+                <a href="#katalog" onclick="closeBookingModal()" class="flex-1 py-3 px-4 rounded-full bg-tosca-600 hover:bg-tosca-700 text-white text-sm font-semibold text-center shadow-md transition-colors">
+                    Booking Sekarang
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= LIGHTBOX GALERI ================= -->
+    <div id="lightbox-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-obsidian-950/92 backdrop-blur-md" onclick="closeLightbox()">
+        <button type="button" aria-label="Tutup Lightbox" onclick="closeLightbox()" class="absolute top-6 right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition-colors">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <div class="max-w-4xl w-full text-center" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="Preview Galeri" class="w-full max-h-[78vh] object-contain rounded-2xl shadow-2xl mx-auto">
+            <p id="lightbox-caption" class="mt-4 text-sm font-serif italic text-cream/90"></p>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        lucide.createIcons();
+
+        // 1. Partikel Daun Kering Jatuh / Melayang Pelan di Hero
+        (function initLeaves() {
+            const container = document.getElementById('leaves-container');
+            if (!container) return;
+            const leafColors = ['#c26d42', '#d48b5c', '#a85932', '#e0a282', '#8c4c2d'];
+            const count = 16;
+
+            for (let i = 0; i < count; i++) {
+                const leaf = document.createElement('div');
+                leaf.className = 'dry-leaf';
+                const size = 10 + Math.random() * 14;
+                const left = Math.random() * 100;
+                const fallDuration = 12 + Math.random() * 12;
+                const swayDuration = 3.5 + Math.random() * 4;
+                const delay = -Math.random() * 18;
+                const color = leafColors[Math.floor(Math.random() * leafColors.length)];
+
+                leaf.style.left = left + '%';
+                leaf.style.animationDuration = `${fallDuration}s, ${swayDuration}s`;
+                leaf.style.animationDelay = `${delay}s, ${delay}s`;
+                leaf.innerHTML = `<svg width="${size}" height="${size * 1.3}" viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 0C18 8 22 15 19 24C17 28 14 31 12 32C10 31 7 28 5 24C2 15 6 8 12 0Z" fill="${color}" fill-opacity="0.78"/>
+                    <path d="M12 3V30" stroke="#070b0a" stroke-opacity="0.25" stroke-width="1"/>
+                </svg>`;
+                container.appendChild(leaf);
+            }
+        })();
+
+        // 2. Navbar Transisi Scroll (Gelap Transparan -> Krem Hangat)
+        const navbar = document.getElementById('navbar');
+        const logoText = document.getElementById('logo-text');
+        const logoSub = document.getElementById('logo-sub');
+        const logoIcon = document.getElementById('logo-icon');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.remove('bg-transparent', 'border-white/10');
+                navbar.classList.add('bg-cream/95', 'backdrop-blur-md', 'border-sage-200/80', 'shadow-sm');
+                logoText.classList.replace('text-white', 'text-slate-900');
+                logoSub.classList.replace('text-terracotta-300', 'text-terracotta-500');
+                logoIcon.classList.remove('bg-white/10', 'text-terracotta-300', 'border-terracotta-300/40');
+                logoIcon.classList.add('bg-tosca-600', 'text-cream', 'border-transparent');
+                navLinks.forEach(l => l.classList.replace('text-white/80', 'text-slate-700'));
+            } else {
+                navbar.classList.add('bg-transparent', 'border-white/10');
+                navbar.classList.remove('bg-cream/95', 'backdrop-blur-md', 'border-sage-200/80', 'shadow-sm');
+                logoText.classList.replace('text-slate-900', 'text-white');
+                logoSub.classList.replace('text-terracotta-500', 'text-terracotta-300');
+                logoIcon.classList.add('bg-white/10', 'text-terracotta-300', 'border-terracotta-300/40');
+                logoIcon.classList.remove('bg-tosca-600', 'text-cream', 'border-transparent');
+                navLinks.forEach(l => l.classList.replace('text-slate-700', 'text-white/80'));
+            }
+        });
+
+        // 3. Mobile Menu
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 4. Hero Slider (3 Slide Sunyi)
+        const slides = document.querySelectorAll('.hero-slide');
+        const dotFills = document.querySelectorAll('.slide-dot-fill');
+        const dotBtns = document.querySelectorAll('.slide-dot');
+        const counter = document.getElementById('slide-counter');
+        let currentSlide = 0;
+        let slideTimer;
+
+        function goToSlide(index) {
+            currentSlide = (index + slides.length) % slides.length;
+            slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+            dotFills.forEach((fill, i) => {
+                fill.classList.remove('slide-bar-active');
+                void fill.offsetWidth;
+                if (i === currentSlide) {
+                    fill.style.width = '';
+                    fill.classList.add('slide-bar-active');
+                } else {
+                    fill.style.width = i < currentSlide ? '100%' : '0%';
+                }
+            });
+            counter.textContent = String(currentSlide + 1).padStart(2, '0');
+            clearInterval(slideTimer);
+            slideTimer = setInterval(() => goToSlide(currentSlide + 1), 6500);
+        }
+
+        document.getElementById('next-slide').addEventListener('click', () => goToSlide(currentSlide + 1));
+        document.getElementById('prev-slide').addEventListener('click', () => goToSlide(currentSlide - 1));
+        dotBtns.forEach(btn => btn.addEventListener('click', () => goToSlide(parseInt(btn.dataset.index))));
+        slideTimer = setInterval(() => goToSlide(currentSlide + 1), 6500);
+
+        // 5. Filter Katalog
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const catalogCards = document.querySelectorAll('.catalog-card');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-tosca-600', 'text-white', 'shadow-md');
+                    b.classList.add('bg-white', 'text-slate-600', 'border', 'border-sage-200');
+                });
+                btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-sage-200');
+                btn.classList.add('bg-tosca-600', 'text-white', 'shadow-md');
+
+                catalogCards.forEach(card => {
+                    card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
+                });
+            });
+        });
+
+        // 6. Modal Detail Paket
+        const bookingModal = document.getElementById('booking-modal');
+        function openBookingModal(title, badge, price, capacity, facilities) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-badge').textContent = badge;
+            document.getElementById('modal-price').textContent = price;
+            document.getElementById('modal-capacity').textContent = 'Kapasitas: ' + capacity;
+            document.getElementById('modal-facilities').textContent = 'Termasuk: ' + facilities;
+            bookingModal.classList.remove('hidden');
+            bookingModal.classList.add('flex');
+        }
+        function closeBookingModal() {
+            bookingModal.classList.add('hidden');
+            bookingModal.classList.remove('flex');
+        }
+
+        // 7. Lightbox Galeri
+        const lightboxModal = document.getElementById('lightbox-modal');
+        function openLightbox(src, caption) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = caption;
+            lightboxModal.classList.remove('hidden');
+            lightboxModal.classList.add('flex');
+        }
+        function closeLightbox() {
+            lightboxModal.classList.add('hidden');
+            lightboxModal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
