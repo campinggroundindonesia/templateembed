@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pinus Camperland — Camping, Campervan & Glamping Park</title>
+
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Konfigurasi Warna & Tipografi Luxury Nature -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pine: {
+                            950: '#0a1911',
+                            900: '#0f2419',
+                            800: '#183827',
+                            700: '#24523a',
+                            100: '#e6f0ea',
+                            50:  '#f8faf8',
+                        },
+                        amberfire: {
+                            600: '#b45309',
+                            500: '#d97706',
+                            400: '#f59e0b',
+                            100: '#fef3c7',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Animasi halus untuk transisi kartu & modal */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        /* Sembunyikan scrollbar pada filter tab horizontal di mobile */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-pine-50 text-slate-800 font-sans antialiased selection:bg-pine-900 selection:text-white p-2 sm:p-4 md:p-6">
+
+    <!-- ===================================================================== -->
+    <!-- MAIN EMBED CONTAINER                                                  -->
+    <!-- ===================================================================== -->
+    <div id="pinus-camperland-embed" class="max-w-6xl mx-auto bg-white rounded-3xl shadow-2xl shadow-pine-900/10 border border-pine-100 overflow-hidden">
+
+        <!-- ================================================================= -->
+        <!-- 1. HERO SECTION FULL-BLEED BERFOTO                                -->
+        <!-- ================================================================= -->
+        <header class="relative min-h-[540px] sm:min-h-[600px] flex flex-col justify-between bg-pine-950 text-white overflow-hidden">
+            <!-- Background Photo -->
+            <img
+                src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1600&q=85"
+                alt="Suasana Camping Hutan Pinus Camperland"
+                onerror="this.onerror=null;this.src='https://placehold.co/1600x900/0f2419/f59e0b?text=Pinus+Camperland';"
+                class="absolute inset-0 w-full h-full object-cover object-center scale-105"
+            >
+            <!-- Elegant Dark Gradient Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-t from-pine-950 via-pine-950/65 to-pine-950/35"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-pine-950/85 via-pine-950/40 to-transparent"></div>
+
+            <!-- Top Mini Brand Bar -->
+            <div class="relative z-10 flex items-center justify-between px-6 sm:px-10 pt-6">
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-medium text-amberfire-100">
+                    <span class="w-2 h-2 rounded-full bg-amberfire-400 animate-pulse"></span>
+                    Hutan Pinus Sejuk &bull; Camping &amp; Campervan Park
+                </div>
+                <a href="#lokasi" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-white/85 hover:text-amberfire-400 transition">
+                    <svg class="w-4 h-4 text-amberfire-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    Lihat Lokasi &amp; Jam Buka
+                </a>
+            </div>
+
+            <!-- Main Hero Copy -->
+            <div class="relative z-10 px-6 sm:px-10 py-10 sm:py-14 max-w-3xl">
+                <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white leading-[1.08] mb-4 drop-shadow-md">
+                    PINUS <span class="text-amberfire-400">CAMPERLAND</span>
+                </h1>
+                <p class="text-slate-200 text-base sm:text-lg md:text-xl leading-relaxed mb-8 max-w-2xl">
+                    Lepaskan penat di tengah sejuknya hutan pinus pegunungan. Hadir dengan kavling campervan luas, glamping mewah, dan kehangatan api unggun di bawah langit berbintang.
+                </p>
+
+                <!-- 2 CTA Buttons -->
+                <div class="flex flex-wrap items-center gap-3.5">
+                    <a href="#paket" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-amberfire-500 hover:bg-amberfire-400 text-white font-bold text-sm sm:text-base shadow-lg shadow-amberfire-500/30 transition-all duration-200 hover:-translate-y-0.5">
+                        <span>Lihat Paket</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </a>
+                    <a href="#reservasi" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white font-bold text-sm sm:text-base transition-all duration-200">
+                        <svg class="w-5 h-5 text-amberfire-400 fill-current" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.125 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.344-5.109-4.484-5.266-4.688-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.313.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.703.531.25.609.859 2.109.938 2.266.078.156.125.344.016.547-.109.203-.156.344-.313.531-.156.188-.328.422-.469.563-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.141.688-.078.188-.219.797-.922 1.016-1.234.219-.313.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.797-.172 1.5z"/></svg>
+                        <span>Booking via WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Floating Stats Bar -->
+            <div class="relative z-10 px-6 sm:px-10 pb-6">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 bg-pine-900/75 backdrop-blur-md border border-white/15 rounded-2xl p-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amberfire-500/20 text-amberfire-400 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-sm sm:text-base font-bold text-white leading-tight">4.9 / 5.0</p>
+                            <p class="text-[11px] sm:text-xs text-slate-300">Rating Pengunjung</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3L6 11h4l-3 6h10l-3-6h4L12 3zm0 14v4"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-sm sm:text-base font-bold text-white leading-tight">100% Asri</p>
+                            <p class="text-[11px] sm:text-xs text-slate-300">Hutan Pinus Alami</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amberfire-500/20 text-amberfire-400 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 17h14M5 17a2 2 0 01-2-2V9a2 2 0 012-2h11l4 4v4a2 2 0 01-2 2M7 17a2 2 0 104 0m4 0a2 2 0 104 0"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-sm sm:text-base font-bold text-white leading-tight">Parkir Luas</p>
+                            <p class="text-[11px] sm:text-xs text-slate-300">Kavling Campervan</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-10h-1M4.34 12h-1m15.07 6.07l-.7-.7M6.34 6.34l-.7-.7m12.02 0l-.7.7M6.34 17.66l-.7.7M12 7a5 5 0 100 10 5 5 0 000-10z"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-sm sm:text-base font-bold text-white leading-tight">Air Hangat</p>
+                            <p class="text-[11px] sm:text-xs text-slate-300">Water Heater 24 Jam</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ================================================================= -->
+        <!-- 2. GALERI FOTO "SPOT & SUASANA" (BENTO GRID + LIGHTBOX)           -->
+        <!-- ================================================================= -->
+        <section id="galeri" class="px-6 sm:px-10 py-14 bg-white">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amberfire-500">Spot &amp; Suasana</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pine-900 mt-1">Galeri Pinus Camperland</h2>
+                </div>
+                <p class="text-sm text-slate-600 max-w-md">
+                    Klik foto mana saja untuk melihat tampilan penuh. Nikmati suasana hutan pinus yang fotogenik dari pagi berkabut hingga malam bertabur bintang.
+                </p>
+            </div>
+
+            <!-- Bento Grid (6 Photos) -->
+            <div id="bento-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-[210px] sm:auto-rows-[220px]">
+                <!-- Diisi otomatis oleh JavaScript agar terhubung rapi dengan Lightbox -->
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 3. PILIHAN PAKET MENGINAP (KARTU BERFOTO + FILTER TAB)            -->
+        <!-- ================================================================= -->
+        <section id="paket" class="px-6 sm:px-10 py-14 bg-pine-50 border-y border-pine-100">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amberfire-500">Pilihan Menginap</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pine-900 mt-1">Paket Wisata &amp; Kavling</h2>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist">
+                    <button type="button" onclick="filterPackages('all')" data-filter="all" class="filter-tab shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-pine-900 text-white shadow-sm">
+                        Semua
+                    </button>
+                    <button type="button" onclick="filterPackages('reguler')" data-filter="reguler" class="filter-tab shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-pine-900 border border-pine-100 hover:border-pine-700/40">
+                        Reguler Camp
+                    </button>
+                    <button type="button" onclick="filterPackages('campervan')" data-filter="campervan" class="filter-tab shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-pine-900 border border-pine-100 hover:border-pine-700/40">
+                        Campervan
+                    </button>
+                    <button type="button" onclick="filterPackages('glamping')" data-filter="glamping" class="filter-tab shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-pine-900 border border-pine-100 hover:border-pine-700/40">
+                        Glamping
+                    </button>
+                </div>
+            </div>
+
+            <!-- Package Cards Grid -->
+            <div id="packages-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Diisi otomatis oleh JavaScript -->
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 4. FASILITAS UNGGULAN                                             -->
+        <!-- ================================================================= -->
+        <section id="fasilitas" class="px-6 sm:px-10 py-14 bg-white">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-amberfire-500">Kenyamanan Maksimal</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pine-900 mt-1">Fasilitas Unggulan</h2>
+                <p class="text-sm text-slate-600 mt-2">Semua kebutuhan berkemah modern tersedia rapi agar liburan Anda bersama keluarga maupun komunitas tetap praktis.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- 1 -->
+                <div class="flex items-start gap-4 p-5 rounded-2xl bg-pine-50 border border-pine-100 hover:bg-white hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-pine-900 text-amberfire-400 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12h16M6 12v5a4 4 0 004 4h4a4 4 0 004-4v-5M8 7a4 4 0 018 0v5"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-pine-900 text-base">Toilet Bersih &amp; Water Heater</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">Kamar mandi terawat, wangi, dan dilengkapi pemanas air 24 jam agar tetap hangat di udara dingin.</p>
+                    </div>
+                </div>
+                <!-- 2 -->
+                <div class="flex items-start gap-4 p-5 rounded-2xl bg-pine-50 border border-pine-100 hover:bg-white hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-pine-900 text-amberfire-400 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-pine-900 text-base">Sumber Listrik di Tiap Kavling</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">Terminal listrik aman tahan cuaca tersedia di setiap titik tenda, glamping, dan parkir campervan.</p>
+                    </div>
+                </div>
+                <!-- 3 -->
+                <div class="flex items-start gap-4 p-5 rounded-2xl bg-pine-50 border border-pine-100 hover:bg-white hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-pine-900 text-amberfire-400 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2c.6 4-2 6-2 9a4 4 0 008 0c0-3-2.5-5-2-9-1.5 1.5-2.5 3-4 0zM5 20h14"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-pine-900 text-base">Area Api Unggun</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">Spot firepit komunal &amp; privat lengkap dengan kayu bakar kering untuk malam akustik dan BBQ.</p>
+                    </div>
+                </div>
+                <!-- 4 -->
+                <div class="flex items-start gap-4 p-5 rounded-2xl bg-pine-50 border border-pine-100 hover:bg-white hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-pine-900 text-amberfire-400 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zm4-4v2m4-2v2m4-2v2"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-pine-900 text-base">Kafe &amp; Warung Pinus 24 Jam</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">Sedia kopi arabika hangat, mie rebus, jagung bakar, hingga kebutuhan logistik camping.</p>
+                    </div>
+                </div>
+                <!-- 5 -->
+                <div class="flex items-start gap-4 p-5 rounded-2xl bg-pine-50 border border-pine-100 hover:bg-white hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-pine-900 text-amberfire-400 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-pine-900 text-base">Parkir Luas &amp; Aman</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">Area parkir berpenjagaan 24 jam dan akses jalan rata yang ramah untuk mobil pribadi maupun campervan.</p>
+                    </div>
+                </div>
+                <!-- 6 -->
+                <div class="flex items-start gap-4 p-5 rounded-2xl bg-pine-50 border border-pine-100 hover:bg-white hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-pine-900 text-amberfire-400 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 5v12a1 1 0 01-1 1H6a1 1 0 01-1-1V8l7-5zm0 0v5m-3 12v-5a3 3 0 016 0v5"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-pine-900 text-base">Mushola Nyaman</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">Mushola kayu estetik menghadap hutan pinus dengan air wudhu jernih dan perlengkapan sholat bersih.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 5. KALKULATOR ESTIMASI BIAYA & BOOKING WHATSAPP INSTAN            -->
+        <!-- ================================================================= -->
+        <section id="reservasi" class="px-6 sm:px-10 py-14 bg-pine-50 border-y border-pine-100">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left: Form Input -->
+                <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 border border-pine-100 shadow-sm">
+                    <span class="text-xs font-bold uppercase tracking-widest text-amberfire-500">Reservasi Instan</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-pine-900 mt-1 mb-2">Kalkulator Estimasi Biaya</h2>
+                    <p class="text-sm text-slate-600 mb-6">Isi rencana menginap Anda untuk menghitung total estimasi secara otomatis dan kirim langsung ke WhatsApp admin.</p>
+
+                    <form id="booking-form" class="space-y-4" onsubmit="return false;">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="guest-name" class="block text-xs font-bold text-pine-900 mb-1.5">Nama Pemesan</label>
+                                <input type="text" id="guest-name" placeholder="Contoh: Raka Pratama" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-pine-700 focus:ring-2 focus:ring-pine-700/20 outline-none text-sm transition">
+                            </div>
+                            <div>
+                                <label for="calc-date" class="block text-xs font-bold text-pine-900 mb-1.5">Tanggal Check-in</label>
+                                <input type="date" id="calc-date" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-pine-700 focus:ring-2 focus:ring-pine-700/20 outline-none text-sm transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="calc-package" class="block text-xs font-bold text-pine-900 mb-1.5">Pilih Paket Menginap</label>
+                            <select id="calc-package" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-pine-700 focus:ring-2 focus:ring-pine-700/20 outline-none text-sm bg-white transition">
+                                <option value="reguler">Tenda Reguler Pinus — Rp 150.000 / malam</option>
+                                <option value="campervan">Campervan &amp; Car Camp Site — Rp 250.000 / malam</option>
+                                <option value="glamping">Glamping Pine Haven — Rp 550.000 / malam</option>
+                                <option value="vip">Family Cabin / VIP Glamping — Rp 850.000 / malam</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label for="calc-units" class="block text-xs font-bold text-pine-900 mb-1.5">Jumlah Unit / Kavling</label>
+                                <input type="number" id="calc-units" min="1" max="20" value="1" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-pine-700 focus:ring-2 focus:ring-pine-700/20 outline-none text-sm transition">
+                            </div>
+                            <div>
+                                <label for="calc-nights" class="block text-xs font-bold text-pine-900 mb-1.5">Durasi (Malam)</label>
+                                <input type="number" id="calc-nights" min="1" max="14" value="1" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-pine-700 focus:ring-2 focus:ring-pine-700/20 outline-none text-sm transition">
+                            </div>
+                        </div>
+
+                        <!-- Checkbox Add-on -->
+                        <div class="pt-2">
+                            <span class="block text-xs font-bold text-pine-900 mb-2.5">Tambahan Opsional (Add-on)</span>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-pine-700/50 bg-pine-50/60 cursor-pointer transition">
+                                    <input type="checkbox" id="addon-bbq" class="mt-0.5 w-4 h-4 accent-pine-900 rounded">
+                                    <div class="text-xs">
+                                        <span class="font-bold text-pine-900 block">Paket BBQ</span>
+                                        <span class="text-amberfire-600 font-semibold">+ Rp 120.000</span>
+                                    </div>
+                                </label>
+                                <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-pine-700/50 bg-pine-50/60 cursor-pointer transition">
+                                    <input type="checkbox" id="addon-firewood" class="mt-0.5 w-4 h-4 accent-pine-900 rounded">
+                                    <div class="text-xs">
+                                        <span class="font-bold text-pine-900 block">Kayu Bakar Api Unggun</span>
+                                        <span class="text-amberfire-600 font-semibold">+ Rp 40.000</span>
+                                    </div>
+                                </label>
+                                <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-pine-700/50 bg-pine-50/60 cursor-pointer transition">
+                                    <input type="checkbox" id="addon-chair" class="mt-0.5 w-4 h-4 accent-pine-900 rounded">
+                                    <div class="text-xs">
+                                        <span class="font-bold text-pine-900 block">Kursi &amp; Meja Lipat</span>
+                                        <span class="text-amberfire-600 font-semibold">+ Rp 35.000</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Right: Real-time Summary Card -->
+                <div class="lg:col-span-5 bg-pine-900 text-white rounded-2xl p-6 sm:p-8 shadow-xl shadow-pine-900/20">
+                    <div class="flex items-center justify-between mb-5">
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold">Ringkasan Estimasi</h3>
+                        <span class="px-2.5 py-1 rounded-full bg-amberfire-500/20 text-amberfire-400 text-xs font-bold">Real-Time</span>
+                    </div>
+
+                    <div class="space-y-3 text-sm border-b border-white/15 pb-5 mb-5">
+                        <div class="flex justify-between gap-3">
+                            <span class="text-slate-300">Paket</span>
+                            <span id="sum-pkg" class="font-bold text-right">Tenda Reguler Pinus</span>
+                        </div>
+                        <div class="flex justify-between gap-3">
+                            <span class="text-slate-300">Check-in</span>
+                            <span id="sum-date" class="font-semibold text-right">-</span>
+                        </div>
+                        <div class="flex justify-between gap-3">
+                            <span class="text-slate-300">Unit &amp; Durasi</span>
+                            <span id="sum-qty" class="font-semibold text-right">1 Unit &bull; 1 Malam</span>
+                        </div>
+                        <div class="flex justify-between gap-3">
+                            <span class="text-slate-300">Subtotal Paket</span>
+                            <span id="sum-base" class="font-semibold text-right">Rp 150.000</span>
+                        </div>
+                        <div id="sum-addon-row" class="hidden flex justify-between gap-3">
+                            <span class="text-slate-300">Tambahan (Add-on)</span>
+                            <span id="sum-addon" class="font-semibold text-amberfire-400 text-right">Rp 0</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-end justify-between mb-6">
+                        <div>
+                            <span class="block text-xs text-slate-300">Total Estimasi Biaya</span>
+                            <span class="text-[11px] text-amberfire-400">*Pembayaran DP / Pelunasan via Admin</span>
+                        </div>
+                        <div id="sum-total" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                            Rp 150.000
+                        </div>
+                    </div>
+
+                    <a id="wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2.5 px-5 py-4 rounded-xl bg-amberfire-500 hover:bg-amberfire-400 text-white font-bold text-sm sm:text-base shadow-lg shadow-amberfire-500/25 transition-all duration-200 hover:-translate-y-0.5">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.125 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.344-5.109-4.484-5.266-4.688-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.313.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.703.531.25.609.859 2.109.938 2.266.078.156.125.344.016.547-.109.203-.156.344-.313.531-.156.188-.328.422-.469.563-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.141.688-.078.188-.219.797-.922 1.016-1.234.219-.313.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.797-.172 1.5z"/></svg>
+                        <span>Pesan Sekarang via WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 6. TESTIMONI PENGUNJUNG & INFO LOKASI                             -->
+        <!-- ================================================================= -->
+        <section id="testimoni" class="px-6 sm:px-10 py-14 bg-white">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-amberfire-500">Kata Mereka</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pine-900 mt-1">Ulasan Pengunjung</h2>
+            </div>
+
+            <!-- 3 Review Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
+                <!-- Review 1 -->
+                <div class="p-6 rounded-2xl bg-pine-50 border border-pine-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amberfire-400 mb-3">
+                            ★★★★★
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed italic">
+                            "Spot campervan terbaik! Mobil bisa langsung masuk ke bawah pohon pinus, colokan listrik dekat, dan kamar mandinya bersih banget ada air hangatnya."
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-pine-100 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-pine-900 text-amberfire-400 font-bold text-xs flex items-center justify-center">AD</div>
+                        <div>
+                            <p class="text-sm font-bold text-pine-900">Andi Darmawan</p>
+                            <p class="text-xs text-slate-500">Komunitas Campervan Jakarta</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 2 -->
+                <div class="p-6 rounded-2xl bg-pine-50 border border-pine-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amberfire-400 mb-3">
+                            ★★★★★
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed italic">
+                            "Ambil Glamping Pine Haven bareng keluarga. Kasurnya empuk, bangun pagi langsung disambut kabut tipis dan wangi pinus. Anak-anak betah banget!"
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-pine-100 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-pine-900 text-amberfire-400 font-bold text-xs flex items-center justify-center">NS</div>
+                        <div>
+                            <p class="text-sm font-bold text-pine-900">Nadia Suryani</p>
+                            <p class="text-xs text-slate-500">Bandung</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 3 -->
+                <div class="p-6 rounded-2xl bg-pine-50 border border-pine-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amberfire-400 mb-3">
+                            ★★★★★
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed italic">
+                            "Malamnya syahdu banget sambil api unggun dan BBQ-an. Stafnya ramah, kafenya buka 24 jam jadi gampang kalau mau ngopi tengah malam."
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-pine-100 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-pine-900 text-amberfire-400 font-bold text-xs flex items-center justify-center">RF</div>
+                        <div>
+                            <p class="text-sm font-bold text-pine-900">Reza Fadhilah</p>
+                            <p class="text-xs text-slate-500">Tangerang Selatan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location Info Card -->
+            <footer id="lokasi" class="rounded-2xl bg-pine-900 text-white p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                <div class="space-y-2">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-amberfire-400 text-xs font-bold">Informasi Lokasi &amp; Operasional</span>
+                    <h3 class="font-serif text-2xl font-bold">Kawasan Wisata Pinus Camperland</h3>
+                    <p class="text-sm text-slate-300 max-w-xl">
+                        Jl. Raya Hutan Pinus KM 12, Ciwidey — Kabupaten Bandung, Jawa Barat 40973
+                    </p>
+                    <div class="flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-300 pt-1">
+                        <span><strong class="text-white">Check-in:</strong> 14.00 WIB</span>
+                        <span><strong class="text-white">Check-out:</strong> 12.00 WIB</span>
+                        <span><strong class="text-white">Akses Gerbang:</strong> 24 Jam</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 shrink-0">
+                    <button type="button" onclick="copyLocationInfo()" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs sm:text-sm font-bold transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                        <span>Salin Info Lokasi</span>
+                    </button>
+                    <a href="https://maps.google.com/?q=Hutan+Pinus+Ciwidey+Bandung" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amberfire-500 hover:bg-amberfire-400 text-white text-xs sm:text-sm font-bold shadow-md transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <span>Buka di Google Maps</span>
+                    </a>
+                </div>
+            </footer>
+        </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LIGHTBOX MODAL UNTUK GALERI FOTO                                      -->
+    <!-- ===================================================================== -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-sm p-4" onclick="closeLightboxOnBackdrop(event)">
+        <button type="button" onclick="closeLightbox()" aria-label="Tutup" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+
+        <button type="button" onclick="navigateLightbox(-1)" aria-label="Sebelumnya" class="absolute left-3 sm:left-6 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+
+        <div class="max-w-4xl w-full flex flex-col items-center">
+            <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto rounded-2xl shadow-2xl object-contain border border-white/15">
+            <div class="mt-4 text-center text-white">
+                <span id="lightbox-tag" class="inline-block px-3 py-0.5 rounded-full bg-amberfire-500 text-xs font-bold mb-1.5"></span>
+                <p id="lightbox-caption" class="text-sm sm:text-base font-medium text-slate-100"></p>
+                <p id="lightbox-counter" class="text-xs text-slate-400 mt-1"></p>
+            </div>
+        </div>
+
+        <button type="button" onclick="navigateLightbox(1)" aria-label="Selanjutnya" class="absolute right-3 sm:right-6 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOAST NOTIFICATION (TANPA alert())                                    -->
+    <!-- ===================================================================== -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-pine-900 text-white px-5 py-3.5 rounded-xl shadow-2xl border border-pine-700 flex items-center gap-2.5 text-sm font-semibold">
+        <svg class="w-5 h-5 text-amberfire-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        <span id="toast-text">Info lokasi berhasil disalin!</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT INTERAKTIF                                                 -->
+    <!-- ===================================================================== -->
+    <script>
+        // =====================================================================
+        // KONFIGURASI NOMOR WHATSAPP ADMIN
+        // Ganti nomor di bawah ini dengan nomor WhatsApp resmi Pinus Camperland
+        // Format: kode negara tanpa tanda '+' (contoh: 6281234567890)
+        // =====================================================================
+        const WHATSAPP_NUMBER = '6281234567890';
+
+        // Data Galeri Foto (6 Foto Bento Grid + Lightbox)
+        const GALLERY_PHOTOS = [
+            {
+                title: 'Area Campervan di Bawah Pohon Pinus',
+                tag: 'Campervan Park',
+                spanClass: 'sm:col-span-2 lg:col-span-2 lg:row-span-2',
+                url: 'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=1200&q=80'
+            },
+            {
+                title: 'Glamping Tent Mewah & Nyaman',
+                tag: 'Glamping',
+                spanClass: 'sm:col-span-1 lg:col-span-1',
+                url: 'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                title: 'Api Unggun & Malam Akustik',
+                tag: 'Night Vibes',
+                spanClass: 'sm:col-span-1 lg:col-span-1',
+                url: 'https://images.unsplash.com/photo-1475483768296-6163e08872a1?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                title: 'Pemandangan Kabut Pagi Pegunungan',
+                tag: 'Morning View',
+                spanClass: 'sm:col-span-1 lg:col-span-1',
+                url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                title: 'Area Tenda Reguler & Hammock',
+                tag: 'Reguler Camp',
+                spanClass: 'sm:col-span-1 lg:col-span-1',
+                url: 'https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                title: 'Ngopi Santai & BBQ Alam Terbuka',
+                tag: 'Kuliner & BBQ',
+                spanClass: 'sm:col-span-2 lg:col-span-4',
+                url: 'https://images.unsplash.com/photo-1533873984035-25970ab07461?auto=format&fit=crop&w=1400&q=80'
+            }
+        ];
+
+        // Data Paket Menginap
+        const PACKAGES = [
+            {
+                id: 'reguler',
+                category: 'reguler',
+                name: 'Tenda Reguler Pinus',
+                badge: 'Hemat & Asyik',
+                price: 150000,
+                capacity: 'Kapasitas 2–4 Orang',
+                image: 'https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=900&q=80',
+                features: [
+                    'Tenda Dome anti air + matras & sleeping bag',
+                    'Akses colokan listrik & lampu tenda LED',
+                    'Tiket masuk kawasan & toilet air hangat'
+                ]
+            },
+            {
+                id: 'campervan',
+                category: 'campervan',
+                name: 'Campervan & Car Camp Site',
+                badge: 'Favorit Komunitas',
+                price: 250000,
+                capacity: '1 Mobil / Campervan (Maks. 4 Org)',
+                image: 'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=900&q=80',
+                features: [
+                    'Akses mobil langsung ke kavling datar bawah pinus',
+                    'Terminal listrik khusus 16A di tiap kavling',
+                    'Area awning luas + akses air bersih & water heater'
+                ]
+            },
+            {
+                id: 'glamping',
+                category: 'glamping',
+                name: 'Glamping Pine Haven',
+                badge: 'Terlaris',
+                price: 550000,
+                capacity: 'Kapasitas 2–3 Orang',
+                image: 'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=900&q=80',
+                features: [
+                    'Tenda Glamping besar di atas dek kayu pribadi',
+                    'Kasur empuk, selimut tebal, bantal & handuk',
+                    'Termasuk sarapan hangat & welcome drink kopi/teh'
+                ]
+            },
+            {
+                id: 'vip',
+                category: 'glamping',
+                name: 'Family Cabin / VIP Glamping',
+                badge: 'View Terbaik',
+                price: 850000,
+                capacity: 'Kapasitas 4–6 Orang',
+                image: 'https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=900&q=80',
+                features: [
+                    'Kabin/Tenda VIP luas menghadap lembah pinus',
+                    'Private firepit (area api unggun pribadi)',
+                    'Sarapan untuk 4–6 orang & kamar mandi air hangat'
+                ]
+            }
+        ];
+
+        const FALLBACK_IMG = 'https://placehold.co/900x600/0f2419/f59e0b?text=Pinus+Camperland';
+        let currentLightboxIndex = 0;
+
+        // Format Rupiah
+        function formatIDR(num) {
+            return 'Rp ' + num.toLocaleString('id-ID');
+        }
+
+        // 1. Render Bento Grid Galeri
+        function renderGallery() {
+            const container = document.getElementById('bento-gallery');
+            container.innerHTML = GALLERY_PHOTOS.map((photo, idx) => `
+                <button type="button" onclick="openLightbox(${idx})" class="group relative overflow-hidden rounded-2xl bg-pine-900 text-left focus:outline-none focus:ring-2 focus:ring-amberfire-500 ${photo.spanClass}">
+                    <img
+                        src="${photo.url}"
+                        alt="${photo.title}"
+                        loading="lazy"
+                        onerror="this.onerror=null;this.src='${FALLBACK_IMG}';"
+                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-pine-950/85 via-pine-950/20 to-transparent opacity-85 group-hover:opacity-95 transition"></div>
+                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/45 backdrop-blur-md border border-white/15 text-[11px] font-bold text-amberfire-100">
+                        ${photo.tag}
+                    </span>
+                    <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
+                        <p class="text-white font-bold text-sm sm:text-base leading-snug drop-shadow">${photo.title}</p>
+                        <span class="w-8 h-8 rounded-full bg-white/15 backdrop-blur-md text-white flex items-center justify-center shrink-0 opacity-0 group-hover:opacity-100 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zM11 8v6m-3-3h6"/></svg>
+                        </span>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        // Lightbox Controls
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            updateLightboxContent();
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function closeLightboxOnBackdrop(e) {
+            if (e.target.id === 'lightbox-modal') closeLightbox();
+        }
+
+        function navigateLightbox(step) {
+            currentLightboxIndex = (currentLightboxIndex + step + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length;
+            updateLightboxContent();
+        }
+
+        function updateLightboxContent() {
+            const item = GALLERY_PHOTOS[currentLightboxIndex];
+            const imgEl = document.getElementById('lightbox-img');
+            imgEl.src = item.url;
+            imgEl.alt = item.title;
+            imgEl.onerror = () => { imgEl.src = FALLBACK_IMG; };
+            document.getElementById('lightbox-tag').textContent = item.tag;
+            document.getElementById('lightbox-caption').textContent = item.title;
+            document.getElementById('lightbox-counter').textContent = `${currentLightboxIndex + 1} / ${GALLERY_PHOTOS.length}`;
+        }
+
+        // 2. Render & Filter Kartu Paket Menginap
+        function filterPackages(category) {
+            // Update tampilan tombol filter
+            document.querySelectorAll('.filter-tab').forEach(btn => {
+                const isActive = btn.dataset.filter === category;
+                btn.className = isActive
+                    ? 'filter-tab shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-pine-900 text-white shadow-sm'
+                    : 'filter-tab shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-pine-900 border border-pine-100 hover:border-pine-700/40';
+            });
+
+            const filtered = category === 'all'
+                ? PACKAGES
+                : PACKAGES.filter(p => p.category === category);
+
+            const grid = document.getElementById('packages-grid');
+            grid.innerHTML = filtered.map(pkg => `
+                <article class="animate-fade-up bg-white rounded-2xl overflow-hidden border border-pine-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="relative h-52 sm:h-56 overflow-hidden bg-pine-900">
+                        <img
+                            src="${pkg.image}"
+                            alt="${pkg.name}"
+                            loading="lazy"
+                            onerror="this.onerror=null;this.src='${FALLBACK_IMG}';"
+                            class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-pine-950/70 via-transparent to-transparent"></div>
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-amberfire-500 text-white text-xs font-bold shadow">
+                            ${pkg.badge}
+                        </span>
+                        <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between text-white">
+                            <div>
+                                <p class="text-xs text-slate-200">${pkg.capacity}</p>
+                                <h3 class="font-serif text-xl sm:text-2xl font-bold leading-tight">${pkg.name}</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                        <ul class="space-y-2 mb-6">
+                            ${pkg.features.map(f => `
+                                <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-600">
+                                    <svg class="w-4 h-4 text-pine-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                    <span>${f}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+
+                        <div class="pt-4 border-t border-pine-100 flex items-center justify-between gap-4">
+                            <div>
+                                <span class="block text-[11px] uppercase tracking-wider font-semibold text-slate-400">Harga / Malam</span>
+                                <span class="text-xl sm:text-2xl font-extrabold text-pine-900">${formatIDR(pkg.price)}</span>
+                            </div>
+                            <button type="button" onclick="choosePackage('${pkg.id}')" class="px-4 sm:px-5 py-2.5 rounded-xl bg-pine-900 hover:bg-pine-800 text-white text-xs sm:text-sm font-bold transition shadow-sm">
+                                Pilih Paket Ini
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Pilih paket -> isi kalkulator & scroll halus ke form reservasi
+        function choosePackage(pkgId) {
+            document.getElementById('calc-package').value = pkgId;
+            updateCalculator();
+            document.getElementById('reservasi').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 3. Kalkulator Estimasi Biaya & Generator Link WhatsApp
+        function updateCalculator() {
+            const pkgId = document.getElementById('calc-package').value;
+            const pkg = PACKAGES.find(p => p.id === pkgId) || PACKAGES[0];
+            const guestName = document.getElementById('guest-name').value.trim();
+            const dateVal = document.getElementById('calc-date').value;
+            const units = Math.max(1, parseInt(document.getElementById('calc-units').value) || 1);
+            const nights = Math.max(1, parseInt(document.getElementById('calc-nights').value) || 1);
+
+            const addBbq = document.getElementById('addon-bbq').checked;
+            const addFire = document.getElementById('addon-firewood').checked;
+            const addChair = document.getElementById('addon-chair').checked;
+
+            const baseTotal = pkg.price * units * nights;
+            let addonTotal = 0;
+            const addonList = [];
+
+            if (addBbq) { addonTotal += 120000; addonList.push('Paket BBQ (Rp 120.000)'); }
+            if (addFire) { addonTotal += 40000; addonList.push('Kayu Bakar Api Unggun (Rp 40.000)'); }
+            if (addChair) { addonTotal += 35000; addonList.push('Sewa Kursi & Meja Lipat (Rp 35.000)'); }
+
+            const grandTotal = baseTotal + addonTotal;
+
+            // Format Tanggal Indonesia
+            let formattedDate = 'Belum dipilih';
+            if (dateVal) {
+                const d = new Date(dateVal + 'T00:00:00');
+                formattedDate = d.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
+            }
+
+            // Update Ringkasan UI
+            document.getElementById('sum-pkg').textContent = pkg.name;
+            document.getElementById('sum-date').textContent = formattedDate;
+            document.getElementById('sum-qty').textContent = `${units} Unit • ${nights} Malam`;
+            document.getElementById('sum-base').textContent = formatIDR(baseTotal);
+            document.getElementById('sum-total').textContent = formatIDR(grandTotal);
+
+            const addonRow = document.getElementById('sum-addon-row');
+            if (addonTotal > 0) {
+                addonRow.classList.remove('hidden');
+                document.getElementById('sum-addon').textContent = formatIDR(addonTotal);
+            } else {
+                addonRow.classList.add('hidden');
+            }
+
+            // Susun Pesan WhatsApp Rapi
+            const waLines = [
+                'Halo Admin *Pinus Camperland*, saya ingin melakukan reservasi:',
+                '',
+                `• *Nama Pemesan:* ${guestName || '-'}`,
+                `• *Tanggal Check-in:* ${formattedDate}`,
+                `• *Paket:* ${pkg.name}`,
+                `• *Jumlah:* ${units} Unit/Kavling`,
+                `• *Durasi:* ${nights} Malam`,
+                addonList.length > 0 ? `• *Tambahan:* ${addonList.join(', ')}` : null,
+                `• *Estimasi Total:* ${formatIDR(grandTotal)}`,
+                '',
+                'Mohon konfirmasi ketersediaan kavlingnya ya. Terima kasih!'
+            ].filter(Boolean).join('\n');
+
+            document.getElementById('wa-btn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waLines)}`;
+        }
+
+        // 4. Salin Info Lokasi + Toast Notification
+        function copyLocationInfo() {
+            const text = 'Pinus Camperland — Jl. Raya Hutan Pinus KM 12, Ciwidey, Kab. Bandung, Jawa Barat 40973. Check-in 14.00 WIB, Check-out 12.00 WIB, Akses 24 Jam.';
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast('Info lokasi berhasil disalin!');
+            } catch (e) {
+                showToast('Gagal menyalin info lokasi.');
+            }
+            document.body.removeChild(temp);
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-text').textContent = msg;
+            box.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+
+        // Keyboard navigation untuk Lightbox
+        document.addEventListener('keydown', (e) => {
+            const modal = document.getElementById('lightbox-modal');
+            if (modal.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') navigateLightbox(1);
+            if (e.key === 'ArrowLeft') navigateLightbox(-1);
+        });
+
+        // Inisialisasi Halaman
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set tanggal check-in default ke besok
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const dateInput = document.getElementById('calc-date');
+            dateInput.value = tomorrow.toISOString().split('T')[0];
+            dateInput.min = new Date().toISOString().split('T')[0];
+
+            renderGallery();
+            filterPackages('all');
+            updateCalculator();
+
+            // Event listener untuk semua input kalkulator
+            ['guest-name', 'calc-date', 'calc-package', 'calc-units', 'calc-nights', 'addon-bbq', 'addon-firewood', 'addon-chair']
+                .forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        el.addEventListener('input', updateCalculator);
+                        el.addEventListener('change', updateCalculator);
+                    }
+                });
+        });
+    </script>
+</body>
+</html>
