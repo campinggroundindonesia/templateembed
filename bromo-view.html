@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camping Pinus & Panorama Gunung Bromo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    /* Hero Slider Halus (Tanpa Partikel/Bintang) */
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.2s ease-in-out;
+      overflow: hidden;
+    }
+    .hero-slide.active {
+      opacity: 1;
+      z-index: 1;
+    }
+    .hero-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1);
+      transition: transform 7s ease-out;
+    }
+    .hero-slide.active img {
+      transform: scale(1.07);
+    }
+
+    /* Gradasi Overlay Hero yang Menyatu Halus */
+    .hero-gradient-main {
+      background: linear-gradient(
+        110deg,
+        rgba(6, 78, 59, 0.86) 0%,
+        rgba(15, 118, 110, 0.58) 45%,
+        rgba(245, 158, 11, 0.22) 100%
+      );
+    }
+    .hero-gradient-bottom {
+      background: linear-gradient(to top, #f0fdf4 0%, rgba(240, 253, 244, 0.65) 35%, transparent 100%);
+    }
+
+    /* Teks Gradasi Segar */
+    .text-gradient-fresh {
+      background: linear-gradient(90deg, #a7f3d0 0%, #fef08a 55%, #fde68a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Progress Bar Slider */
+    @keyframes fillBar {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    .dot-active .dot-fill {
+      animation: fillBar 5s linear forwards;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-emerald-50 via-white to-teal-50/60 text-slate-800 antialiased selection:bg-teal-600 selection:text-white">
+
+  <!-- HERO SECTION: GRADASI SEGAR & MEMUKAU -->
+  <section id="hero" class="relative w-full h-[90vh] min-h-[580px] max-h-[820px] overflow-hidden bg-emerald-950">
+    <!-- Slider Gambar Panorama -->
+    <div id="sliderContainer" class="absolute inset-0">
+      <div class="hero-slide active">
+        <img src="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=1800&q=85" alt="Panorama Gunung Bromo Pagi Hari">
+      </div>
+      <div class="hero-slide">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=85" alt="Lembah Pegunungan dan Awan Segar">
+      </div>
+      <div class="hero-slide">
+        <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1800&q=85" alt="Hutan Pinus Hijau Rindang">
+      </div>
+      <div class="hero-slide">
+        <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1800&q=85" alt="Suasana Camping Ground Asri">
+      </div>
+    </div>
+
+    <!-- Lapisan Gradasi Elegan -->
+    <div class="absolute inset-0 hero-gradient-main z-10 pointer-events-none"></div>
+    <div class="absolute inset-x-0 bottom-0 h-32 hero-gradient-bottom z-10 pointer-events-none"></div>
+
+    <!-- Konten Hero -->
+    <div class="relative z-20 max-w-6xl mx-auto h-full px-5 sm:px-8 flex flex-col justify-center">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 text-teal-900 text-xs sm:text-sm font-semibold shadow-sm backdrop-blur-md mb-5">
+          <span class="w-2 h-2 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500"></span>
+          Wisata Alam • Panorama Gunung Bromo
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white leading-[1.12] tracking-tight mb-4 drop-shadow-sm">
+          Pesona <span class="text-gradient-fresh">Gunung Bromo</span> & Sejuknya Hutan Pinus
+        </h1>
+
+        <p class="text-emerald-50 text-base sm:text-lg leading-relaxed mb-8 max-w-lg drop-shadow-sm">
+          Bangun pagi disambut kabut tipis, panorama pegunungan yang memukau, dan udara segar khas dataran tinggi yang tenang dan nyaman.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3.5">
+          <a href="#katalog" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-400 via-amber-500 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 font-bold shadow-lg shadow-emerald-950/30 transition-all hover:-translate-y-0.5">
+            Pesan Sekarang
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </a>
+          <a href="#keunggulan" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-white/90 hover:bg-white text-teal-950 font-semibold shadow-sm backdrop-blur-md transition-all">
+            Lihat Fasilitas
+          </a>
+        </div>
+      </div>
+
+      <!-- Kontrol Bawah Hero -->
+      <div class="absolute bottom-14 inset-x-5 sm:inset-x-8 flex items-end justify-between gap-4">
+        <!-- Indikator Slide -->
+        <div class="flex items-center gap-2 bg-emerald-950/45 backdrop-blur-md px-3.5 py-2.5 rounded-full">
+          <button onclick="goToSlide(0)" class="slider-dot dot-active w-10 h-1.5 rounded-full bg-white/40 overflow-hidden transition-all" aria-label="Slide 1">
+            <div class="dot-fill h-full bg-gradient-to-r from-emerald-300 to-amber-300"></div>
+          </button>
+          <button onclick="goToSlide(1)" class="slider-dot w-5 h-1.5 rounded-full bg-white/40 overflow-hidden transition-all" aria-label="Slide 2">
+            <div class="dot-fill h-full bg-gradient-to-r from-emerald-300 to-amber-300"></div>
+          </button>
+          <button onclick="goToSlide(2)" class="slider-dot w-5 h-1.5 rounded-full bg-white/40 overflow-hidden transition-all" aria-label="Slide 3">
+            <div class="dot-fill h-full bg-gradient-to-r from-emerald-300 to-amber-300"></div>
+          </button>
+          <button onclick="goToSlide(3)" class="slider-dot w-5 h-1.5 rounded-full bg-white/40 overflow-hidden transition-all" aria-label="Slide 4">
+            <div class="dot-fill h-full bg-gradient-to-r from-emerald-300 to-amber-300"></div>
+          </button>
+        </div>
+
+        <!-- Caption + Panah -->
+        <div class="hidden sm:flex items-center gap-3">
+          <div class="text-right bg-white/90 backdrop-blur-md px-4 py-2 rounded-2xl shadow-sm border border-emerald-100">
+            <p id="slideTitle" class="text-xs font-bold text-teal-950">Golden Sunrise Bromo</p>
+            <p id="slideSub" class="text-[11px] text-slate-500">Panorama pegunungan pagi hari</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="changeSlide(-1)" aria-label="Sebelumnya" class="w-10 h-10 rounded-full bg-white/90 hover:bg-white text-teal-900 shadow-sm flex items-center justify-center transition">
+              ❮
+            </button>
+            <button onclick="changeSlide(1)" aria-label="Berikutnya" class="w-10 h-10 rounded-full bg-white/90 hover:bg-white text-teal-900 shadow-sm flex items-center justify-center transition">
+              ❯
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEUNGGULAN / FASILITAS -->
+  <section id="keunggulan" class="py-16 px-5 sm:px-8 max-w-6xl mx-auto">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div>
+        <span class="inline-block text-transparent bg-clip-text bg-gradient-to-r from-emerald-700 to-teal-600 font-bold text-xs uppercase tracking-widest">Keunggulan Utama</span>
+        <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Sejuk, Asri & Nyaman</h2>
+      </div>
+      <p class="text-sm text-slate-600 max-w-md">Perpaduan pemandangan pegunungan ikonik dengan fasilitas lengkap untuk liburan keluarga maupun rombongan.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="bg-gradient-to-br from-white to-emerald-50/70 p-6 rounded-3xl border border-emerald-100 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center text-xl mb-4 shadow-sm">⛰</div>
+        <h3 class="font-bold text-slate-900 mb-1.5">View Gunung Bromo</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Latar belakang pegunungan dan lautan awan pagi yang terlihat jelas dari area camp.</p>
+      </div>
+      <div class="bg-gradient-to-br from-white to-teal-50/70 p-6 rounded-3xl border border-teal-100 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-600 text-white flex items-center justify-center text-xl mb-4 shadow-sm">🌲</div>
+        <h3 class="font-bold text-slate-900 mb-1.5">Hutan Pinus Teduh</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Lahan datar, rapi, dan teduh di sela pohon pinus tinggi dengan udara segar sepanjang hari.</p>
+      </div>
+      <div class="bg-gradient-to-br from-white to-amber-50/70 p-6 rounded-3xl border border-amber-100 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white flex items-center justify-center text-xl mb-4 shadow-sm">🔥</div>
+        <h3 class="font-bold text-slate-900 mb-1.5">Api Unggun & BBQ</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Tersedia paket kayu bakar, spot api unggun hangat, dan area santai untuk makan bersama.</p>
+      </div>
+      <div class="bg-gradient-to-br from-white to-emerald-50/70 p-6 rounded-3xl border border-emerald-100 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center text-xl mb-4 shadow-sm">⚡</div>
+        <h3 class="font-bold text-slate-900 mb-1.5">Toilet & Listrik</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Kamar mandi bersih, mushola, titik colokan listrik aman, dan area parkir yang luas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KATALOG PAKET -->
+  <section id="katalog" class="py-16 px-5 sm:px-8 bg-gradient-to-b from-white via-emerald-50/45 to-white border-y border-emerald-100">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block text-transparent bg-clip-text bg-gradient-to-r from-emerald-700 to-teal-600 font-bold text-xs uppercase tracking-widest">Pilihan Paket</span>
+        <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Katalog Camping Pinus & Bromo</h2>
+        <p class="text-slate-600 text-sm mt-2">Pilih area tenda, campervan, atau glamping cabin sesuai kebutuhan liburan Anda.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <!-- Paket 1 -->
+        <div class="bg-white rounded-3xl overflow-hidden border border-emerald-100 shadow-sm flex flex-col hover:shadow-xl transition">
+          <div class="relative">
+            <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=800&q=80" alt="Tenda Sunrise View" class="w-full h-52 object-cover">
+            <span class="absolute top-3 left-3 text-xs font-bold px-3 py-1 rounded-full bg-white/95 text-teal-800 shadow-sm">Favorit</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="text-lg font-bold text-slate-900 mb-1.5">Tenda Sunrise View</h3>
+            <p class="text-sm text-slate-600 mb-5">Untuk 2–4 orang. Posisi menghadap pegunungan, sudah termasuk lahan datar & akses fasilitas umum.</p>
+            <div class="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between">
+              <div>
+                <p class="text-[11px] text-slate-500">Mulai dari</p>
+                <p class="text-xl font-extrabold text-teal-700">Rp 175.000<span class="text-xs font-normal text-slate-500">/malam</span></p>
+              </div>
+              <a href="#katalog" onclick="pilihPaket('Tenda Sunrise View', 175000)" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-sm font-semibold shadow-sm transition">
+                Booking
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paket 2 -->
+        <div class="bg-white rounded-3xl overflow-hidden border-2 border-teal-500 shadow-lg flex flex-col hover:shadow-xl transition">
+          <div class="relative">
+            <img src="https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=800&q=80" alt="Campervan Panorama" class="w-full h-52 object-cover">
+            <span class="absolute top-3 left-3 text-xs font-bold px-3 py-1 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 shadow-sm">Terlaris</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="text-lg font-bold text-slate-900 mb-1.5">Campervan Panorama</h3>
+            <p class="text-sm text-slate-600 mb-5">Akses mobil langsung ke area camp dengan view terbuka ke arah gunung dan jalur listrik khusus.</p>
+            <div class="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between">
+              <div>
+                <p class="text-[11px] text-slate-500">Mulai dari</p>
+                <p class="text-xl font-extrabold text-teal-700">Rp 275.000<span class="text-xs font-normal text-slate-500">/malam</span></p>
+              </div>
+              <a href="#katalog" onclick="pilihPaket('Campervan Panorama', 275000)" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-sm font-semibold shadow-sm transition">
+                Booking
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paket 3 -->
+        <div class="bg-white rounded-3xl overflow-hidden border border-emerald-100 shadow-sm flex flex-col hover:shadow-xl transition">
+          <div class="relative">
+            <img src="https://images.unsplash.com/photo-1499696010180-025ef6e1a8f9?auto=format&fit=crop&w=800&q=80" alt="Glamping Pine Cabin" class="w-full h-52 object-cover">
+            <span class="absolute top-3 left-3 text-xs font-bold px-3 py-1 rounded-full bg-white/95 text-slate-800 shadow-sm">VIP</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="text-lg font-bold text-slate-900 mb-1.5">Glamping Pine Cabin</h3>
+            <p class="text-sm text-slate-600 mb-5">Kabin kayu hangat dengan kasur nyaman, selimut tebal, dan teras menghadap hutan pinus.</p>
+            <div class="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between">
+              <div>
+                <p class="text-[11px] text-slate-500">Mulai dari</p>
+                <p class="text-xl font-extrabold text-teal-700">Rp 475.000<span class="text-xs font-normal text-slate-500">/malam</span></p>
+              </div>
+              <a href="#katalog" onclick="pilihPaket('Glamping Pine Cabin', 475000)" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-sm font-semibold shadow-sm transition">
+                Booking
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notifikasi saat pilih paket -->
+      <div id="notifPaket" class="hidden mt-7 max-w-xl mx-auto p-4 rounded-2xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-teal-200 text-teal-950 text-sm text-center font-medium">
+        Paket terpilih: <span id="namaPaketTerpilih" class="font-bold"></span>. Silakan lanjutkan pemesanan di daftar katalog.
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA GRADASI PENUTUP -->
+  <section class="py-16 px-5 sm:px-8 max-w-5xl mx-auto">
+    <div class="rounded-3xl bg-gradient-to-r from-emerald-800 via-teal-700 to-emerald-900 text-white p-8 sm:p-12 text-center shadow-xl">
+      <h2 class="text-2xl sm:text-3xl font-extrabold mb-3">Waktunya Liburan ke Alam Segar</h2>
+      <p class="text-emerald-100 max-w-lg mx-auto text-sm sm:text-base mb-7">Amankan jadwal tenda atau kabin Anda sekarang sebelum penuh di akhir pekan.</p>
+      <a href="#katalog" class="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 font-bold transition shadow-lg">
+        Lihat Katalog & Pesan
+      </a>
+    </div>
+  </section>
+
+  <script>
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.slider-dot');
+    const slideTitle = document.getElementById('slideTitle');
+    const slideSub = document.getElementById('slideSub');
+
+    const captions = [
+      { title: 'Golden Sunrise Bromo', sub: 'Panorama pegunungan pagi hari' },
+      { title: 'Lembah & Awan Segar', sub: 'Udara bersih khas ketinggian' },
+      { title: 'Hutan Pinus Rindang', sub: 'Tenang dan teduh sepanjang hari' },
+      { title: 'Camping Ground Nyaman', sub: 'Cocok untuk keluarga & rombongan' }
+    ];
+
+    let current = 0;
+    let slideTimer;
+
+    function updateSlide(index) {
+      slides[current].classList.remove('active');
+      dots[current].classList.remove('dot-active', 'w-10');
+      dots[current].classList.add('w-5');
+
+      current = (index + slides.length) % slides.length;
+
+      slides[current].classList.add('active');
+      dots[current].classList.remove('w-5');
+      dots[current].classList.add('dot-active', 'w-10');
+
+      slideTitle.textContent = captions[current].title;
+      slideSub.textContent = captions[current].sub;
+
+      resetTimer();
+    }
+
+    function changeSlide(dir) { updateSlide(current + dir); }
+    function goToSlide(index) { updateSlide(index); }
+
+    function resetTimer() {
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => updateSlide(current + 1), 5000);
+    }
+    resetTimer();
+
+    // Swipe support di HP
+    let touchStartX = 0;
+    const heroEl = document.getElementById('hero');
+    heroEl.addEventListener('touchstart', e => touchStartX = e.changedTouches[0].screenX, { passive: true });
+    heroEl.addEventListener('touchend', e => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 50) changeSlide(diff < 0 ? 1 : -1);
+    }, { passive: true });
+
+    function pilihPaket(nama, harga) {
+      const notif = document.getElementById('notifPaket');
+      const teks = document.getElementById('namaPaketTerpilih');
+      teks.textContent = `${nama} (Rp ${harga.toLocaleString('id-ID')}/malam)`;
+      notif.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
