@@ -1,0 +1,106 @@
+[
+  {
+    "id": "tpl_bromo_view",
+    "nama": "Bromo View Camp",
+    "kategori": "Camping & Gunung",
+    "deskripsi": "Landing page nuansa pegunungan Bromo dengan hero panorama dan tombol booking.",
+    "coverUrl": "",
+    "htmlUrl": "https://raw.githubusercontent.com/campinggroundindonesia/templateembed/main/bromo-view.html"
+  },
+  {
+    "id": "tpl_cahaya_pagi",
+    "nama": "Cahaya Pagi",
+    "kategori": "Glamping & Alam",
+    "deskripsi": "Desain segar bernuansa cahaya pagi menembus pepohonan.",
+    "coverUrl": "",
+    "htmlUrl": "https://raw.githubusercontent.com/campinggroundindonesia/templateembed/main/cahaya-pagi.html"
+  },
+  {
+    "id": "tpl_golden_pine",
+    "nama": "Golden Pine",
+    "kategori": "Camping & Glamping",
+    "deskripsi": "Nuansa hutan pinus hangat dengan aksen keemasan yang elegan.",
+    "coverUrl": "",
+    "htmlUrl": "https://raw.githubusercontent.com/campinggroundindonesia/templateembed/main/golden-pine.html"
+  },
+  {
+    "id": "tpl_panorama_gunung",
+    "nama": "Panorama Gunung",
+    "kategori": "Wisata & Camping",
+    "deskripsi": "Tampilan fokus pemandangan gunung dan paket menginap alam.",
+    "coverUrl": "",
+    "htmlUrl": "https://raw.githubusercontent.com/campinggroundindonesia/templateembed/main/panorama-gunung.html"
+  },
+  {
+    "id": "tpl_panorama_sunrise",
+    "nama": "Panorama Sunrise",
+    "kategori": "Camping & Sunrise",
+    "deskripsi": "Cocok untuk lokasi camp dengan spot matahari terbit dan view terbuka.",
+    "coverUrl": "",
+    "htmlUrl": "https://raw.githubusercontent.com/campinggroundindonesia/templateembed/main/panorama-sunrise.html"
+  },
+  {
+    "id": "tpl_pinus_asri",
+    "nama": "Pinus Asri Camp & Villa",
+    "kategori": "Villa & Glamping",
+    "deskripsi": "Nuansa hijau tosca segar dengan slider hutan pinus dan katalog paket.",
+    "coverUrl": "",
+    "htmlUrl": "https://raw.githubusercontent.com/campinggroundindonesia/templateembed/main/pinus-asri.html"
+  },
+  {
+    "id": "tpl_pinus_camper",
+    "nama": "Pinus Camperland",
+    "kategori": "Camping & Campervan",
+    "deskripsi": "Landing page hutan pinus lengkap dengan galeri, paket, dan kalkulator harga.",
+    "coverUrl": "",
+    "htmlUrl": "https://raw.githubusercontent.com/campinggroundindonesia/templateembed/main/pinus-camper.html"
+  },
+  {
+    "id": "tpl_pinus_loka",
+    "nama": "Pinus Loka",
+    "kategori": "Glamping & Resort",
+    "deskripsi": "Desain modern untuk area glamping dan penginapan bernuansa pinus.",
+    "coverUrl": "",
+    "htmlUrl": "https://raw.githubusercontent.com/campinggroundindonesia/templateembed/main/pinus-loka.html"
+  },
+  {
+    "id": "tpl_quiet_pinus",
+    "nama": "Quiet Pinus",
+    "kategori": "Retreat & Healing",
+    "deskripsi": "Nuansa tenang dan privat untuk konsep healing di tengah hutan pinus.",
+    "coverUrl": "",
+    "htmlUrl": "https://raw.githubusercontent.com/campinggroundindonesia/templateembed/main/quiet-pinus.html"
+  },
+  {
+    "id": "tpl_rimba_lumut",
+    "nama": "Rimba Lumut",
+    "kategori": "Eco Camp & Nature",
+    "deskripsi": "Palet hijau rimba alami yang cocok untuk eco-camping dan wisata alam.",
+    "coverUrl": "",
+    "htmlUrl": "https://raw.githubusercontent.com/campinggroundindonesia/templateembed/main/rimba-lumut.html"
+  },
+  {
+    "id": "tpl_senyap_pinus",
+    "nama": "Senyap Pinus Retreat",
+    "kategori": "Retreat & Glamping",
+    "deskripsi": "Hero gelap gradasi sunyi yang bertransisi ke bagian katalog hangat dan estetik.",
+    "coverUrl": "",
+    "htmlUrl": "https://raw.githubusercontent.com/campinggroundindonesia/templateembed/main/senyap-pinus.html"
+  },
+  {
+    "id": "tpl_surya_pinus",
+    "nama": "Surya Pinus Sanctuary",
+    "kategori": "Glamping & Villa",
+    "deskripsi": "Efek cahaya matahari menembus hutan pinus dengan tata letak editorial.",
+    "coverUrl": "",
+    "htmlUrl": "https://raw.githubusercontent.com/campinggroundindonesia/templateembed/main/surya-pinus.html"
+  },
+  {
+    "id": "tpl_tosca_forest",
+    "nama": "Tosca Forest Sanctuary",
+    "kategori": "Villa & Glamping",
+    "deskripsi": "Tata letak editorial bernuansa hijau tosca dengan galeri bento.",
+    "coverUrl": "",
+    "htmlUrl": "https://raw.githubusercontent.com/campinggroundindonesia/templateembed/main/tosca-forest.html"
+  }
+]
